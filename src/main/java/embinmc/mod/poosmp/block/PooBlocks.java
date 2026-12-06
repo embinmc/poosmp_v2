@@ -1,5 +1,6 @@
 package embinmc.mod.poosmp.block;
 
+import net.minecraft.world.level.block.SoundType;
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.annoyance.Annoyance;
 import embinmc.mod.poosmp.annoyance.Annoyances;
@@ -84,6 +85,7 @@ public interface PooBlocks {
     );
     Block DEHEED_ANNOYANCE = registerAnnoyance(PooBlockKeys.ANNOYANCE_DEHEED, Annoyances.DEHEED, MapColor.TERRACOTTA_WHITE, Annoyances::onSoundDeheed);
     Block DARK_MATTER_POO_BLOCK = register(PooBlockKeys.DARK_MATTER_POO_BLOCK, properties().mapColor(MapColor.COLOR_BLACK).strength(3f, 6f));
+    Block BOOMBOX = register(PooBlockKeys.BOOMBOX, BoomboxBlock::new, properties().strength(1.0F).sound(SoundType.METAL).noOcclusion().mapColor(DyeColor.BLACK));
 
     private static BlockBehaviour.Properties copy(Block block) {
         return BlockBehaviour.Properties.ofFullCopy(block);

@@ -138,4 +138,8 @@ public interface PooItemKeys {
     ResourceKey<Item> BOOST_THERMOMETER_COLD =           create("boost_thermometer_cold");
     ResourceKey<Item> BOOST_THERMOMETER_HOT =            create("boost_thermometer_hot");
     ResourceKey<Item> BOOST_THERMOMETER_PORD =           create("boost_thermometer_pord");
+    ResourceKey<Item> ABYSSAL_GEM_FRAGMENT =             create("abyssal_gem_fragment");
+    ResourceKey<Item> ABYSSAL_DAGGER =                   create("abyssal_dagger");
+    ResourceKey<Item> ABYSSAL_CROWN =                    create("abyssal_crown");
+    ResourceKey<Item> BOOMBOX =                          create("boombox");
 }

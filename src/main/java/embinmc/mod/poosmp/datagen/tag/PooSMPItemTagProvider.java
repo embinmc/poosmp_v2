@@ -43,6 +43,7 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
             .add(PooItemKeys.RED_POO_SWORD)
             .add(PooItemKeys.POOP_STAR_SWORD)
             .add(PooItemKeys.ABYSSAL_RIFTBLADE)
+            .add(PooItemKeys.ABYSSAL_DAGGER)
         ;
         this.builder(ItemTags.PICKAXES).setReplace(false)
             .add(PooItemKeys.RED_POO_PICKAXE)
@@ -69,6 +70,7 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
         this.builder(ItemTags.HEAD_ARMOR).setReplace(false)
             .add(PooItemKeys.RED_POO_HELMET)
             .add(PooItemKeys.POOP_STAR_HELMET)
+            .add(PooItemKeys.ABYSSAL_CROWN)
         ;
         this.builder(ItemTags.CHEST_ARMOR).setReplace(false)
             .add(PooItemKeys.RED_POO_CHESTPLATE)
@@ -280,5 +282,7 @@ public class PooSMPItemTagProvider extends FabricTagProvider.ItemTagProvider {
             .add(PooItemKeys.RED_POO_DESTRUCTOR_HAMMER)
             .add(PooItemKeys.DARK_MATTER_POO_HAMMER)
         ;
+        this.builder(PooItemTags.BOUNTY_ITEMS).add(PooItemKeys.ABYSSAL_CROWN);
+        this.builder(PooItemTags.ONE_OF_A_KIND).add(PooItemKeys.ABYSSAL_CROWN);
     }
 }

@@ -1,11 +1,15 @@
 package embinmc.mod.poosmp;
 
+import embinmc.mod.poosmp.item.RoyalCrown;
+import embinmc.mod.poosmp.item.BoomboxItem;
+import embinmc.mod.poosmp.item.BountyItems;
 import embinmc.mod.poosmp.item.PooEnchantmentEvents;
 import embinmc.mod.poosmp.entity.PooEntities;
 import embinmc.mod.poosmp.item.PooHammers;
 import net.fabricmc.loader.api.FabricLoader;
 
 import embinmc.mod.poosmp.block.PooBlocks;
+import embinmc.mod.poosmp.block.PooBlockEntities;
 import embinmc.mod.poosmp.command.PooSMPCommands;
 import embinmc.mod.poosmp.event.PooSMPEvents;
 import embinmc.mod.poosmp.item.PooItemGroups;
@@ -53,6 +57,9 @@ public class PooSMPMod implements ModInitializer {
 		if (JUST_HAMMERS_LOADED) PooHammers.init();
 		PooSMPEvents.register();
 		PooEnchantmentEvents.register();
+		BountyItems.register();
+		BoomboxItem.register();
+		RoyalCrown.register();
 		PooItemGroups.register();
 		PooSMPPoi.init();
 		PooMessages.register();
@@ -62,6 +69,7 @@ public class PooSMPMod implements ModInitializer {
 		});
 		PooSMPVillagers.init();
 		TradeConstructors.register_villager_trades();
+		PooBlockEntities.init();
 	}
 
 	public static Identifier id(String path) {

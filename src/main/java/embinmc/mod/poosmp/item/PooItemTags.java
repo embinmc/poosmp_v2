@@ -13,6 +13,7 @@ public interface PooItemTags {
     TagKey<Item> MAKES_NETHER_BRICKS_RED = create("makes_nether_bricks_red");
     TagKey<Item> CONVERTIBLE_DISCS = create("convertible_discs");
     TagKey<Item> POOP_STAR_REPAIR_ITEMS = create("poop_star_repair_items");
+    TagKey<Item> BOUNTY_ITEMS = create("bounty_items"); // see BountyItems
 
     TagKey<Item> RED_POO_SET =       create("red_poo_set");
     TagKey<Item> RED_POO_ARMOR_SET = create("red_poo_armor_set");
@@ -41,6 +42,8 @@ public interface PooItemTags {
     TagKey<Item> POOP_STAR_CONVERTIBLE_CHESTPLATE = create("poop_star_convertibles/chestplate");
     TagKey<Item> POOP_STAR_CONVERTIBLE_LEGGINGS =   create("poop_star_convertibles/leggings");
     TagKey<Item> POOP_STAR_CONVERTIBLE_BOOTS =      create("poop_star_convertibles/boots");
+
+    TagKey<Item> ONE_OF_A_KIND = create("one_of_a_kind"); // only one can ever be crafted per world, see OneOfAKindData
 
     private static TagKey<Item> create(String id) {
         return TagKey.create(Registries.ITEM, PooSMPMod.id(id));

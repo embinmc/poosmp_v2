@@ -30,6 +30,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.dimension.LevelStem;
 
 import java.util.List;
 import java.util.Optional;
@@ -230,7 +231,7 @@ public interface PooItems {
             key, Item::new,
             new Item.Properties()
                 .rarity(Rarity.EPIC)
-                .delayedComponent(PooComponents.DIMENSION_WARPER, context -> new DimensionWarperComponent(context.getOrThrow(dimension), Optional.of(effect))),
+                .component(PooComponents.DIMENSION_WARPER, new DimensionWarperComponent(dimension, Optional.of(effect))),
             BuiltInRegistries.ITEM.getKey(Items.STICK)
         );
     }

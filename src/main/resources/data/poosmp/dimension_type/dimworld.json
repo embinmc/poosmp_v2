@@ -13,6 +13,7 @@
   "monster_spawn_block_light_limit": 0,
   "has_ceiling": false,
   "has_skylight": true,
+  "has_ender_dragon_fight": false,
   "attributes": {
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "always",
@@ -38,6 +39,7 @@
     "minecraft:gameplay/monsters_burn": false
   },
   "timelines": "#poosmp:in_dimworld",
+  "default_clock": "minecraft:overworld",
   "cardinal_light": "default",
   "skybox": "end"
 }

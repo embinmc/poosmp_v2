@@ -26,6 +26,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.crafting.CookingBookCategory;
@@ -418,12 +419,12 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                     .save(this.output);
             }
 
-            public SpecialShapedBuilder shapedSpecial(RecipeCategory category, ItemStack result) {
+            public SpecialShapedBuilder shapedSpecial(RecipeCategory category, ItemStackTemplate result) {
                 return new SpecialShapedBuilder(this.items, category, result);
             }
 
             public SpecialShapedBuilder shapedSpecial(RecipeCategory category, ItemLike result, int count) {
-                return new SpecialShapedBuilder(this.items, category, new ItemStack(result, count));
+                return new SpecialShapedBuilder(this.items, category, new ItemStackTemplate(result.asItem(), count));
             }
 
             public SpecialShapedBuilder shapedSpecial(RecipeCategory category, ItemLike result) {

@@ -105,8 +105,7 @@ public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter
                 serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS);
             });
             if (result.right().isPresent()) {
-                serverPlayer.sendSystemMessage(Component.literal("An error occurred, likely gamerule " + GameRules.MAX_BLOCK_MODIFICATIONS.getIdentifier() + " being too low").withStyle(ChatFormatting.RED));
-                serverPlayer.sendSystemMessage(Component.literal("The error: " + result.right().orElseThrow().getMessage()).withStyle(ChatFormatting.RED));
+                serverPlayer.sendOverlayMessage(Component.literal(result.right().orElseThrow().getMessage()).withStyle(ChatFormatting.RED));
                 serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ANVIL_DESTROY, SoundSource.PLAYERS);
             }
         }

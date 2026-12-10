@@ -6,7 +6,7 @@ import embinmc.mod.poosmp.block.PooBlocks;
 import embinmc.mod.poosmp.item.PooEquipmentAssets;
 import embinmc.mod.poosmp.item.PooItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.color.item.Dye;
 import net.minecraft.client.color.item.GrassColorSource;
 import net.minecraft.client.color.item.ItemTintSources;
@@ -17,6 +17,7 @@ import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.TrimMaterialProperty;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -25,12 +26,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class PooSMPModelProvider extends FabricModelProvider {
@@ -47,7 +50,7 @@ public class PooSMPModelProvider extends FabricModelProvider {
         return PooSMPMod.id("trims/items/" + string + "_trim");
     }
 
-    public PooSMPModelProvider(FabricDataOutput output) {
+    public PooSMPModelProvider(FabricPackOutput output) {
         super(output);
     }
 
@@ -146,67 +149,67 @@ public class PooSMPModelProvider extends FabricModelProvider {
     }
 
     private void generateTrimmedTools(@NonNull ItemModelGenerators gen) {
-        this.generateTrimmableTool(Items.WOODEN_SWORD  , EquipmentAssets.LEATHER, TRIM_PREFIX_SWORD  , false);
-        this.generateTrimmableTool(Items.WOODEN_PICKAXE, EquipmentAssets.LEATHER, TRIM_PREFIX_PICKAXE, false);
-        this.generateTrimmableTool(Items.WOODEN_AXE    , EquipmentAssets.LEATHER, TRIM_PREFIX_AXE    , false);
-        this.generateTrimmableTool(Items.WOODEN_SHOVEL , EquipmentAssets.LEATHER, TRIM_PREFIX_SHOVEL , false);
-        this.generateTrimmableTool(Items.WOODEN_HOE    , EquipmentAssets.LEATHER, TRIM_PREFIX_HOE    , false);
+        this.generateTrimmableTool(Items.WOODEN_SWORD  , TRIM_PREFIX_SWORD  , Map.of());
+        this.generateTrimmableTool(Items.WOODEN_PICKAXE, TRIM_PREFIX_PICKAXE, Map.of());
+        this.generateTrimmableTool(Items.WOODEN_AXE    , TRIM_PREFIX_AXE    , Map.of());
+        this.generateTrimmableTool(Items.WOODEN_SHOVEL , TRIM_PREFIX_SHOVEL , Map.of());
+        this.generateTrimmableTool(Items.WOODEN_HOE    , TRIM_PREFIX_HOE    , Map.of());
 
-        this.generateTrimmableTool(Items.STONE_SWORD  , EquipmentAssets.CHAINMAIL, TRIM_PREFIX_SWORD  , false);
-        this.generateTrimmableTool(Items.STONE_PICKAXE, EquipmentAssets.CHAINMAIL, TRIM_PREFIX_PICKAXE, false);
-        this.generateTrimmableTool(Items.STONE_AXE    , EquipmentAssets.CHAINMAIL, TRIM_PREFIX_AXE    , false);
-        this.generateTrimmableTool(Items.STONE_SHOVEL , EquipmentAssets.CHAINMAIL, TRIM_PREFIX_SHOVEL , false);
-        this.generateTrimmableTool(Items.STONE_HOE    , EquipmentAssets.CHAINMAIL, TRIM_PREFIX_HOE    , false);
+        this.generateTrimmableTool(Items.STONE_SWORD  , TRIM_PREFIX_SWORD  , Map.of());
+        this.generateTrimmableTool(Items.STONE_PICKAXE, TRIM_PREFIX_PICKAXE, Map.of());
+        this.generateTrimmableTool(Items.STONE_AXE    , TRIM_PREFIX_AXE    , Map.of());
+        this.generateTrimmableTool(Items.STONE_SHOVEL , TRIM_PREFIX_SHOVEL , Map.of());
+        this.generateTrimmableTool(Items.STONE_HOE    , TRIM_PREFIX_HOE    , Map.of());
 
-        this.generateTrimmableTool(Items.COPPER_SWORD  , EquipmentAssets.COPPER, TRIM_PREFIX_SWORD  , false);
-        this.generateTrimmableTool(Items.COPPER_PICKAXE, EquipmentAssets.COPPER, TRIM_PREFIX_PICKAXE, false);
-        this.generateTrimmableTool(Items.COPPER_AXE    , EquipmentAssets.COPPER, TRIM_PREFIX_AXE    , false);
-        this.generateTrimmableTool(Items.COPPER_SHOVEL , EquipmentAssets.COPPER, TRIM_PREFIX_SHOVEL , false);
-        this.generateTrimmableTool(Items.COPPER_HOE    , EquipmentAssets.COPPER, TRIM_PREFIX_HOE    , false);
+        this.generateTrimmableTool(Items.COPPER_SWORD  , TRIM_PREFIX_SWORD  , Map.of(TrimMaterials.Palette.COPPER, TrimMaterials.Palette.COPPER_DARKER));
+        this.generateTrimmableTool(Items.COPPER_PICKAXE, TRIM_PREFIX_PICKAXE, Map.of(TrimMaterials.Palette.COPPER, TrimMaterials.Palette.COPPER_DARKER));
+        this.generateTrimmableTool(Items.COPPER_AXE    , TRIM_PREFIX_AXE    , Map.of(TrimMaterials.Palette.COPPER, TrimMaterials.Palette.COPPER_DARKER));
+        this.generateTrimmableTool(Items.COPPER_SHOVEL , TRIM_PREFIX_SHOVEL , Map.of(TrimMaterials.Palette.COPPER, TrimMaterials.Palette.COPPER_DARKER));
+        this.generateTrimmableTool(Items.COPPER_HOE    , TRIM_PREFIX_HOE    , Map.of(TrimMaterials.Palette.COPPER, TrimMaterials.Palette.COPPER_DARKER));
 
-        this.generateTrimmableTool(Items.IRON_SWORD  , EquipmentAssets.IRON, TRIM_PREFIX_SWORD  , false);
-        this.generateTrimmableTool(Items.IRON_PICKAXE, EquipmentAssets.IRON, TRIM_PREFIX_PICKAXE, false);
-        this.generateTrimmableTool(Items.IRON_AXE    , EquipmentAssets.IRON, TRIM_PREFIX_AXE    , false);
-        this.generateTrimmableTool(Items.IRON_SHOVEL , EquipmentAssets.IRON, TRIM_PREFIX_SHOVEL , false);
-        this.generateTrimmableTool(Items.IRON_HOE    , EquipmentAssets.IRON, TRIM_PREFIX_HOE    , false);
+        this.generateTrimmableTool(Items.IRON_SWORD  , TRIM_PREFIX_SWORD  , Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+        this.generateTrimmableTool(Items.IRON_PICKAXE, TRIM_PREFIX_PICKAXE, Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+        this.generateTrimmableTool(Items.IRON_AXE    , TRIM_PREFIX_AXE    , Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+        this.generateTrimmableTool(Items.IRON_SHOVEL , TRIM_PREFIX_SHOVEL , Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+        this.generateTrimmableTool(Items.IRON_HOE    , TRIM_PREFIX_HOE    , Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
 
-        this.generateTrimmableTool(Items.GOLDEN_SWORD  , EquipmentAssets.GOLD, TRIM_PREFIX_SWORD  , false);
-        this.generateTrimmableTool(Items.GOLDEN_PICKAXE, EquipmentAssets.GOLD, TRIM_PREFIX_PICKAXE, false);
-        this.generateTrimmableTool(Items.GOLDEN_AXE    , EquipmentAssets.GOLD, TRIM_PREFIX_AXE    , false);
-        this.generateTrimmableTool(Items.GOLDEN_SHOVEL , EquipmentAssets.GOLD, TRIM_PREFIX_SHOVEL , false);
-        this.generateTrimmableTool(Items.GOLDEN_HOE    , EquipmentAssets.GOLD, TRIM_PREFIX_HOE    , false);
+        this.generateTrimmableTool(Items.GOLDEN_SWORD  , TRIM_PREFIX_SWORD  , Map.of(TrimMaterials.Palette.GOLD, TrimMaterials.Palette.GOLD_DARKER));
+        this.generateTrimmableTool(Items.GOLDEN_PICKAXE, TRIM_PREFIX_PICKAXE, Map.of(TrimMaterials.Palette.GOLD, TrimMaterials.Palette.GOLD_DARKER));
+        this.generateTrimmableTool(Items.GOLDEN_AXE    , TRIM_PREFIX_AXE    , Map.of(TrimMaterials.Palette.GOLD, TrimMaterials.Palette.GOLD_DARKER));
+        this.generateTrimmableTool(Items.GOLDEN_SHOVEL , TRIM_PREFIX_SHOVEL , Map.of(TrimMaterials.Palette.GOLD, TrimMaterials.Palette.GOLD_DARKER));
+        this.generateTrimmableTool(Items.GOLDEN_HOE    , TRIM_PREFIX_HOE    , Map.of(TrimMaterials.Palette.GOLD, TrimMaterials.Palette.GOLD_DARKER));
 
-        this.generateTrimmableTool(Items.DIAMOND_SWORD  , EquipmentAssets.DIAMOND, TRIM_PREFIX_SWORD  , false);
-        this.generateTrimmableTool(Items.DIAMOND_PICKAXE, EquipmentAssets.DIAMOND, TRIM_PREFIX_PICKAXE, false);
-        this.generateTrimmableTool(Items.DIAMOND_AXE    , EquipmentAssets.DIAMOND, TRIM_PREFIX_AXE    , false);
-        this.generateTrimmableTool(Items.DIAMOND_SHOVEL , EquipmentAssets.DIAMOND, TRIM_PREFIX_SHOVEL , false);
-        this.generateTrimmableTool(Items.DIAMOND_HOE    , EquipmentAssets.DIAMOND, TRIM_PREFIX_HOE    , false);
+        this.generateTrimmableTool(Items.DIAMOND_SWORD  , TRIM_PREFIX_SWORD  , Map.of(TrimMaterials.Palette.DIAMOND, TrimMaterials.Palette.DIAMOND_DARKER));
+        this.generateTrimmableTool(Items.DIAMOND_PICKAXE, TRIM_PREFIX_PICKAXE, Map.of(TrimMaterials.Palette.DIAMOND, TrimMaterials.Palette.DIAMOND_DARKER));
+        this.generateTrimmableTool(Items.DIAMOND_AXE    , TRIM_PREFIX_AXE    , Map.of(TrimMaterials.Palette.DIAMOND, TrimMaterials.Palette.DIAMOND_DARKER));
+        this.generateTrimmableTool(Items.DIAMOND_SHOVEL , TRIM_PREFIX_SHOVEL , Map.of(TrimMaterials.Palette.DIAMOND, TrimMaterials.Palette.DIAMOND_DARKER));
+        this.generateTrimmableTool(Items.DIAMOND_HOE    , TRIM_PREFIX_HOE    , Map.of(TrimMaterials.Palette.DIAMOND, TrimMaterials.Palette.DIAMOND_DARKER));
 
-        this.generateTrimmableTool(Items.NETHERITE_SWORD  , EquipmentAssets.NETHERITE, TRIM_PREFIX_SWORD  , false);
-        this.generateTrimmableTool(Items.NETHERITE_PICKAXE, EquipmentAssets.NETHERITE, TRIM_PREFIX_PICKAXE, false);
-        this.generateTrimmableTool(Items.NETHERITE_AXE    , EquipmentAssets.NETHERITE, TRIM_PREFIX_AXE    , false);
-        this.generateTrimmableTool(Items.NETHERITE_SHOVEL , EquipmentAssets.NETHERITE, TRIM_PREFIX_SHOVEL , false);
-        this.generateTrimmableTool(Items.NETHERITE_HOE    , EquipmentAssets.NETHERITE, TRIM_PREFIX_HOE    , false);
+        this.generateTrimmableTool(Items.NETHERITE_SWORD  , TRIM_PREFIX_SWORD  , Map.of(TrimMaterials.Palette.NETHERITE, TrimMaterials.Palette.NETHERITE_DARKER));
+        this.generateTrimmableTool(Items.NETHERITE_PICKAXE, TRIM_PREFIX_PICKAXE, Map.of(TrimMaterials.Palette.NETHERITE, TrimMaterials.Palette.NETHERITE_DARKER));
+        this.generateTrimmableTool(Items.NETHERITE_AXE    , TRIM_PREFIX_AXE    , Map.of(TrimMaterials.Palette.NETHERITE, TrimMaterials.Palette.NETHERITE_DARKER));
+        this.generateTrimmableTool(Items.NETHERITE_SHOVEL , TRIM_PREFIX_SHOVEL , Map.of(TrimMaterials.Palette.NETHERITE, TrimMaterials.Palette.NETHERITE_DARKER));
+        this.generateTrimmableTool(Items.NETHERITE_HOE    , TRIM_PREFIX_HOE    , Map.of(TrimMaterials.Palette.NETHERITE, TrimMaterials.Palette.NETHERITE_DARKER));
 
-        this.generateTrimmableTool(PooItems.RED_POO_SWORD     , PooEquipmentAssets.RED_POO, TRIM_PREFIX_SWORD  , false);
-        this.generateTrimmableTool(PooItems.RED_POO_PICKAXE   , PooEquipmentAssets.RED_POO, TRIM_PREFIX_PICKAXE, false);
-        this.generateTrimmableTool(PooItems.RED_POO_AXE       , PooEquipmentAssets.RED_POO, TRIM_PREFIX_AXE    , false);
-        this.generateTrimmableTool(PooItems.RED_POO_SHOVEL    , PooEquipmentAssets.RED_POO, TRIM_PREFIX_SHOVEL , false);
-        this.generateTrimmableTool(PooItems.RED_POO_HOE       , PooEquipmentAssets.RED_POO, TRIM_PREFIX_HOE    , false);
-        gen.generateTrimmableItem( PooItems.RED_POO_HELMET    , PooEquipmentAssets.RED_POO, ItemModelGenerators.TRIM_PREFIX_HELMET    , false);
-        gen.generateTrimmableItem( PooItems.RED_POO_CHESTPLATE, PooEquipmentAssets.RED_POO, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        gen.generateTrimmableItem( PooItems.RED_POO_LEGGINGS  , PooEquipmentAssets.RED_POO, ItemModelGenerators.TRIM_PREFIX_LEGGINGS  , false);
-        gen.generateTrimmableItem( PooItems.RED_POO_BOOTS     , PooEquipmentAssets.RED_POO, ItemModelGenerators.TRIM_PREFIX_BOOTS     , false);
+        this.generateTrimmableTool(PooItems.RED_POO_SWORD     , TRIM_PREFIX_SWORD  , Map.of());
+        this.generateTrimmableTool(PooItems.RED_POO_PICKAXE   , TRIM_PREFIX_PICKAXE, Map.of());
+        this.generateTrimmableTool(PooItems.RED_POO_AXE       , TRIM_PREFIX_AXE    , Map.of());
+        this.generateTrimmableTool(PooItems.RED_POO_SHOVEL    , TRIM_PREFIX_SHOVEL , Map.of());
+        this.generateTrimmableTool(PooItems.RED_POO_HOE       , TRIM_PREFIX_HOE    , Map.of());
+        gen.generateTrimmableItem( PooItems.RED_POO_HELMET    , ItemModelGenerators.TRIM_PREFIX_HELMET    , false, Map.of());
+        gen.generateTrimmableItem( PooItems.RED_POO_CHESTPLATE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, Map.of());
+        gen.generateTrimmableItem( PooItems.RED_POO_LEGGINGS  , ItemModelGenerators.TRIM_PREFIX_LEGGINGS  , false, Map.of());
+        gen.generateTrimmableItem( PooItems.RED_POO_BOOTS     , ItemModelGenerators.TRIM_PREFIX_BOOTS     , false, Map.of());
 
-        this.generateTrimmableTool(PooItems.POOP_STAR_SWORD     , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_SWORD  , false);
-        this.generateTrimmableTool(PooItems.POOP_STAR_PICKAXE   , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_PICKAXE, false);
-        this.generateTrimmableTool(PooItems.POOP_STAR_AXE       , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_AXE    , false);
-        this.generateTrimmableTool(PooItems.POOP_STAR_SHOVEL    , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_SHOVEL , false);
-        this.generateTrimmableTool(PooItems.POOP_STAR_HOE       , PooEquipmentAssets.POOP_STAR, TRIM_PREFIX_HOE    , false);
-        gen.generateTrimmableItem( PooItems.POOP_STAR_HELMET    , PooEquipmentAssets.POOP_STAR, ItemModelGenerators.TRIM_PREFIX_HELMET    , false);
-        gen.generateTrimmableItem( PooItems.POOP_STAR_CHESTPLATE, PooEquipmentAssets.POOP_STAR, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        gen.generateTrimmableItem( PooItems.POOP_STAR_LEGGINGS  , PooEquipmentAssets.POOP_STAR, ItemModelGenerators.TRIM_PREFIX_LEGGINGS  , false);
-        gen.generateTrimmableItem( PooItems.POOP_STAR_BOOTS     , PooEquipmentAssets.POOP_STAR, ItemModelGenerators.TRIM_PREFIX_BOOTS     , false);
+        this.generateTrimmableTool(PooItems.POOP_STAR_SWORD     , TRIM_PREFIX_SWORD  , Map.of());
+        this.generateTrimmableTool(PooItems.POOP_STAR_PICKAXE   , TRIM_PREFIX_PICKAXE, Map.of());
+        this.generateTrimmableTool(PooItems.POOP_STAR_AXE       , TRIM_PREFIX_AXE    , Map.of());
+        this.generateTrimmableTool(PooItems.POOP_STAR_SHOVEL    , TRIM_PREFIX_SHOVEL , Map.of());
+        this.generateTrimmableTool(PooItems.POOP_STAR_HOE       , TRIM_PREFIX_HOE    , Map.of());
+        gen.generateTrimmableItem( PooItems.POOP_STAR_HELMET    , ItemModelGenerators.TRIM_PREFIX_HELMET    , false, Map.of());
+        gen.generateTrimmableItem( PooItems.POOP_STAR_CHESTPLATE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, Map.of());
+        gen.generateTrimmableItem( PooItems.POOP_STAR_LEGGINGS  , ItemModelGenerators.TRIM_PREFIX_LEGGINGS  , false, Map.of());
+        gen.generateTrimmableItem( PooItems.POOP_STAR_BOOTS     , ItemModelGenerators.TRIM_PREFIX_BOOTS     , false, Map.of());
     }
 
     private void createCustomFence(Block fence, Block fenceOf) {
@@ -246,40 +249,26 @@ public class PooSMPModelProvider extends FabricModelProvider {
         this.bmg.registerSimpleItemModel(wall, identifier);
     }
 
-    public final void generateTrimmableTool(Item item, ResourceKey<EquipmentAsset> resourceKey, Identifier identifier, boolean bl) {
-        Identifier identifier2 = ModelLocationUtils.getModelLocation(item);
-        Identifier identifier3 = TextureMapping.getItemTexture(item);
-        Identifier identifier4 = TextureMapping.getItemTexture(item, "_overlay");
-        List<SelectItemModel.SwitchCase<ResourceKey<TrimMaterial>>> list = new ArrayList<>(ItemModelGenerators.TRIM_MATERIAL_MODELS.size());
+    public final void generateTrimmableTool(Item item, Identifier slotTrimPrefix, Map<TrimMaterials.Palette, TrimMaterials.Palette> trimPaletteReplacements) {
+        Identifier modelLocation = ModelLocationUtils.getModelLocation(item);
+        Material itemTexture = TextureMapping.getItemTexture(item);
+        List<SelectItemModel.SwitchCase<ResourceKey<TrimMaterial>>> cases = new ArrayList<>(ItemModelGenerators.TRIM_MATERIAL_MODELS.size());
 
-        for (ItemModelGenerators.TrimMaterialData trimMaterialData : ItemModelGenerators.TRIM_MATERIAL_MODELS) {
-            Identifier identifier5 = identifier2.withSuffix("_" + trimMaterialData.assets().base().suffix() + "_trim");
-            Identifier identifier6 = identifier.withSuffix("_" + trimMaterialData.assets().assetId(resourceKey).suffix());
-            ItemModel.Unbaked unbaked;
-            if (bl) {
-                this.img.generateLayeredItem(identifier5, identifier3, identifier4, identifier6);
-                unbaked = ItemModelUtils.tintedModel(identifier5, new Dye(-6265536));
-            } else {
-                this.generateLayeredHandheld(identifier5, identifier3, identifier6);
-                unbaked = ItemModelUtils.plainModel(identifier5);
-            }
+        for (ItemModelGenerators.TrimMaterialData material : ItemModelGenerators.TRIM_MATERIAL_MODELS) {
+            Identifier trimModelLocation = modelLocation.withSuffix("_" + material.palette().suffix() + "_trim");
+            TrimMaterials.Palette palette = trimPaletteReplacements.getOrDefault(material.palette(), material.palette());
+            Material trimOverlayTexture = new Material(slotTrimPrefix.withSuffix("_" + palette.suffix()));
+            ItemModel.Unbaked trimModel;
+            this.img.generateLayeredItem(trimModelLocation, itemTexture, trimOverlayTexture);
+            trimModel = ItemModelUtils.plainModel(trimModelLocation);
 
-            list.add(ItemModelUtils.when(trimMaterialData.materialKey(), unbaked));
+            cases.add(ItemModelUtils.when(material.materialKey(), trimModel));
         }
 
-        ItemModel.Unbaked unbaked2;
-        if (bl) {
-            ModelTemplates.TWO_LAYERED_ITEM.create(identifier2, TextureMapping.layered(identifier3, identifier4), this.img.modelOutput);
-            unbaked2 = ItemModelUtils.tintedModel(identifier2, new Dye(-6265536));
-        } else {
-            ModelTemplates.FLAT_HANDHELD_ITEM.create(identifier2, TextureMapping.layer0(identifier3), this.img.modelOutput);
-            unbaked2 = ItemModelUtils.plainModel(identifier2);
-        }
+        ItemModel.Unbaked untrimmedModel;
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(modelLocation, TextureMapping.layer0(itemTexture), this.img.modelOutput);
+        untrimmedModel = ItemModelUtils.plainModel(modelLocation);
 
-        this.img.itemModelOutput.accept(item, ItemModelUtils.select(new TrimMaterialProperty(), unbaked2, list));
-    }
-
-    public final Identifier generateLayeredHandheld(Identifier identifier, Identifier identifier2, Identifier identifier3) {
-        return TWO_LAYERED_HANDHELD.create(identifier, TextureMapping.layered(identifier2, identifier3), this.img.modelOutput);
+        this.img.itemModelOutput.accept(item, ItemModelUtils.select(new TrimMaterialProperty(), untrimmedModel, cases));
     }
 }

@@ -51,8 +51,8 @@ public class PooSMPMod implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext, commandSelection) -> {
 			PooSMPCommands.register(dispatcher, commandBuildContext);
 		});
-		PooSMPVillagers.init();
-		TradeConstructors.register_villager_trades();
+		//PooSMPVillagers.init();
+		//TradeConstructors.register_villager_trades();
 	}
 
 	public static Identifier id(String path) {

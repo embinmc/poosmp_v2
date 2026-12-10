@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:item/handheld",
   "textures": {
     "layer0": "poosmp:item/poop_star_axe",
     "layer1": "poosmp:trims/items/axe_trim_amethyst"

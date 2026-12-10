@@ -29,7 +29,7 @@ public class PooSMPBlockLootTableProvider extends FabricBlockLootSubProvider {
         this.dropSelf(PooBlocks.RED_NETHER_BRICK_FENCE);
         this.dropSelf(PooBlocks.ANNOYANCE_SUS);
         this.dropSelf(PooBlocks.DDE_BLOCK);
-        this.add(PooBlocks.PENIS_BLOCK, block -> this.createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
+        //this.add(PooBlocks.PENIS_BLOCK, block -> this.createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
         this.dropSelf(PooBlocks.BANKERS_TABLE);
         this.dropSelf(PooBlocks.RED_POO_BLOCK);
         this.dropSelf(PooBlocks.DRAGON_ANNOYANCE);

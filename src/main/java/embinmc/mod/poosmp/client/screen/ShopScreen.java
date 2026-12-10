@@ -246,7 +246,7 @@ public class ShopScreen extends Screen {
 
             @Override
             protected String searchTerm(String currentSearch) {
-                return currentSearch.contains(":") ? this.item.getRegisteredName() : this.item.value().getName().getString().toLowerCase();
+                return currentSearch.contains(":") ? this.item.getRegisteredName() : this.item.value().getDefaultInstance().getItemName().getString().toLowerCase();
             }
         }
     }

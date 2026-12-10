@@ -5,7 +5,6 @@ import embinmc.mod.poosmp.datagen.tag.*;
 import embinmc.mod.poosmp.datagen.worldgen.PooCarvers;
 import embinmc.mod.poosmp.datagen.worldgen.PooDensityFunctions;
 import embinmc.mod.poosmp.datagen.worldgen.PooNoiseGenSettings;
-import embinmc.mod.poosmp.datagen.worldgen.PooNoiseGenSettingsProvider;
 import embinmc.mod.poosmp.datagen.worldgen.PooSurfaceRules;
 import embinmc.mod.poosmp.economy.ShopCategories;
 import embinmc.mod.poosmp.misc.PooBiomes;

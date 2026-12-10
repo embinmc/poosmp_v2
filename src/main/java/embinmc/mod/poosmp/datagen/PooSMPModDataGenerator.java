@@ -2,7 +2,11 @@ package embinmc.mod.poosmp.datagen;
 
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.datagen.tag.*;
+import embinmc.mod.poosmp.datagen.worldgen.PooCarvers;
+import embinmc.mod.poosmp.datagen.worldgen.PooDensityFunctions;
+import embinmc.mod.poosmp.datagen.worldgen.PooNoiseGenSettings;
 import embinmc.mod.poosmp.datagen.worldgen.PooNoiseGenSettingsProvider;
+import embinmc.mod.poosmp.datagen.worldgen.PooSurfaceRules;
 import embinmc.mod.poosmp.economy.ShopCategories;
 import embinmc.mod.poosmp.misc.PooBiomes;
 import embinmc.mod.poosmp.misc.PooPaintings;
@@ -35,7 +39,6 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(PooSMPBlockLootTableProvider::new);
 		pack.addProvider(PooSMPRecipeProvider::new);
 		pack.addProvider(PooSMPModelProvider::new);
-		pack.addProvider(PooNoiseGenSettingsProvider::new);
 	}
 
 	@Override
@@ -49,5 +52,9 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 		});
 		registryBuilder.add(PooRegistries.Keys.SHOP_CATEGORY, ShopCategories::bootstrap);
 		registryBuilder.add(PooRegistries.Keys.MARRIAGE, PooSMPRegistriesProvider::marriageBootstrap);
+		registryBuilder.add(Registries.MATERIAL_RULE, PooSurfaceRules::bootstrap);
+		registryBuilder.add(Registries.CARVER, PooCarvers::bootstrap);
+		registryBuilder.add(Registries.DENSITY_FUNCTION, PooDensityFunctions::bootstrap);
+		registryBuilder.add(Registries.NOISE_SETTINGS, PooNoiseGenSettings::bootstrap);
 	}
 }

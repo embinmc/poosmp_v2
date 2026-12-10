@@ -42,6 +42,12 @@ public class PooSMPRegistriesProvider extends FabricDynamicRegistryProvider {
         entries.addAll(registries.lookupOrThrow(Registries.ENCHANTMENT));
         entries.addAll(registries.lookupOrThrow(PooRegistries.Keys.SHOP_CATEGORY));
         entries.addAll(registries.lookupOrThrow(PooRegistries.Keys.MARRIAGE));
+        entries.addAll(registries.lookupOrThrow(Registries.MATERIAL_RULE));
+        entries.addAll(registries.lookupOrThrow(Registries.CARVER));
+        entries.addAll(registries.lookupOrThrow(Registries.DENSITY_FUNCTION));
+        entries.addAll(registries.lookupOrThrow(Registries.MATERIAL_CONDITION));
+        entries.addAll(registries.lookupOrThrow(Registries.NOISE_SETTINGS));
+        entries.addAll(registries.lookupOrThrow(Registries.BIOME));
     }
 
     public static void enchantmentBootstrap(BootstrapContext<Enchantment> context) {

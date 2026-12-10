@@ -17,10 +17,10 @@ import java.util.function.Consumer;
 @Mixin(Item.class)
 public abstract class ItemMixin {
     @Inject(method = "appendHoverText", at = @At("TAIL"))
-    public void tooltip(ItemStack itemStack, Item.TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag, CallbackInfo ci) {
+    public void tooltip(ItemStack itemStack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag, CallbackInfo ci) {
         Item item = itemStack.getItem();
         if (item instanceof BlockItem blockItem && blockItem.getBlock() instanceof BlockWithTooltip blockWithTooltip) {
-            blockWithTooltip.appendTooltip(itemStack, tooltipContext, tooltipDisplay, consumer, tooltipFlag);
+            blockWithTooltip.appendTooltip(itemStack, context, display, builder, tooltipFlag);
         }
     }
 }

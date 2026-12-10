@@ -22,7 +22,7 @@ import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
+import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import java.util.List;
@@ -82,9 +82,9 @@ public interface PooBiomes {
                                 Optional.empty(), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0xf07aff)
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0xffc2fd)
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x330532)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0xf07aff))
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0xffc2fd))
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x330532))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.CHERRY_LEAVES, 0.01f))
                         .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, this.quickMusic(SoundEvents.MUSIC_CREDITS))
                         .generationSettings(this.genSettings(builder -> {
@@ -104,7 +104,7 @@ public interface PooBiomes {
                                 Optional.of(0x486454), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x555555)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x555555))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.COPPER_FIRE_FLAME, 0.0006f))
                         .generationSettings(this.genSettings(builder -> {
                             builder.addFeature(GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CavePlacements.MONSTER_ROOM_DEEP);
@@ -125,16 +125,16 @@ public interface PooBiomes {
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.CRIMSON_SPORE, 0.01f))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x349249)
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0x1b6b3c)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x349249))
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x1b6b3c))
                         .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 8f)
                         .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 240f)
                         .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0.8f)
-                        .setAttribute(EnvironmentAttributes.SKY_LIGHT_COLOR, 0xb3d8bf)
+                        .setAttribute(EnvironmentAttributes.SKY_LIGHT_COLOR, ARGB.vector3fFromRGB24(0xb3d8bf))
                         .setAttribute(EnvironmentAttributes.EYEBLOSSOM_OPEN, TriState.TRUE)
                         .setAttribute(EnvironmentAttributes.PIGLINS_ZOMBIFY, false)
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0xadadad)
-                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, 0x00000000)
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0xadadad))
+                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.vector4fFromARGB32(0x00000000))
                         .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
                 this.register(PooBiomes.DIMWORLD_BARRENS, new Biome.BiomeBuilder()
@@ -149,7 +149,7 @@ public interface PooBiomes {
                                 Optional.of(0x444455), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x444444)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x444444))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.COPPER_FIRE_FLAME, 0.0006f))
                         .generationSettings(this.genSettings(builder -> {
                             builder.addFeature(GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CavePlacements.MONSTER_ROOM);
@@ -170,15 +170,15 @@ public interface PooBiomes {
                                 Optional.of(0x553344), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x444444)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x444444))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(
                                 new AmbientParticle(ParticleTypes.COPPER_FIRE_FLAME, 0.0004f),
                                 new AmbientParticle(ParticleTypes.FIREFLY, 0.006f)
                         ))
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0x2f0f16)
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x2f0f16))
                         .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 8f)
                         .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 240f)
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0xad8d9d)
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0xad8d9d))
                         .generationSettings(this.genSettings(builder -> {
                             builder.addFeature(GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CavePlacements.MONSTER_ROOM);
                             builder.addFeature(GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CavePlacements.MONSTER_ROOM_DEEP);
@@ -198,12 +198,12 @@ public interface PooBiomes {
                                 Optional.of(0x666688), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x555555)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x555555))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(
                                 new AmbientParticle(ParticleTypes.COPPER_FIRE_FLAME, 0.0002f),
                                 new AmbientParticle(ParticleTypes.FIREFLY, 0.006f)
                         ))
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0x222244)
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x222244))
                         .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
                 this.register(PooBiomes.DIMWORLD_SURFACE, new Biome.BiomeBuilder()
@@ -218,7 +218,7 @@ public interface PooBiomes {
                                 Optional.of(0x444455), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x444444)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x444444))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.COPPER_FIRE_FLAME, 0.0004f))
                         .generationSettings(this.genSettings(builder -> {
                             builder.addFeature(GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CavePlacements.MONSTER_ROOM);
@@ -244,8 +244,8 @@ public interface PooBiomes {
                                 new AmbientParticle(ParticleTypes.COPPER_FIRE_FLAME, 0.0006f),
                                 new AmbientParticle(ParticleTypes.FIREFLY, 0.001f)
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x153826)
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0x1f1f26)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x153826))
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x1f1f26))
                         .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 8f)
                         .generationSettings(this.genSettings(builder -> {
                             builder.addFeature(GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CavePlacements.MONSTER_ROOM);
@@ -272,7 +272,7 @@ public interface PooBiomes {
                                 Optional.of(0x444455), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x444444)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x444444))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.COPPER_FIRE_FLAME, 0.0006f))
                         .generationSettings(this.genSettings(builder -> {
                             builder.addFeature(GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CavePlacements.MONSTER_ROOM);
@@ -295,7 +295,7 @@ public interface PooBiomes {
                                 Optional.of(2802176), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x270131)
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x270131))
                         .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
                 this.register(PooBiomes.DIMWORLD_GRAVELY_FIELDS, new Biome.BiomeBuilder()
@@ -310,7 +310,7 @@ public interface PooBiomes {
                                 Optional.of(0x444455), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x444444)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x444444))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.COPPER_FIRE_FLAME, 0.0008f))
                         .generationSettings(this.genSettings(builder -> {
                             builder.addFeature(GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CavePlacements.MONSTER_ROOM);
@@ -331,7 +331,7 @@ public interface PooBiomes {
                                 Optional.of(2802176), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x050533)
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x050533))
                         .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
                 this.register(PooBiomes.HYRULE_CASTLE, new Biome.BiomeBuilder()
@@ -347,16 +347,16 @@ public interface PooBiomes {
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
                         .setAttribute(EnvironmentAttributes.CLOUD_HEIGHT, 450f)
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x9b3326)
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0x6b241b)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x050533))
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x6b241b))
                         .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 12f)
                         .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 256f)
                         .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0.8f)
-                        .setAttribute(EnvironmentAttributes.SKY_LIGHT_COLOR, 0xffaaaa)
+                        .setAttribute(EnvironmentAttributes.SKY_LIGHT_COLOR, ARGB.vector3fFromRGB24(0xffaaaa))
                         .setAttribute(EnvironmentAttributes.EYEBLOSSOM_OPEN, TriState.TRUE)
                         .setAttribute(EnvironmentAttributes.PIGLINS_ZOMBIFY, false)
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0xadadad)
-                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, 0xaa8d2525)
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0xadadad))
+                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.vector4fFromARGB32(0xaa8d2525))
                         .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
                 this.register(PooBiomes.HYRULE_OCEAN, new Biome.BiomeBuilder()
@@ -371,7 +371,7 @@ public interface PooBiomes {
                                 Optional.of(2802176), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x050533)
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x050533))
                         .generationSettings(this.genSettings(builder -> {
                             builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, AquaticPlacements.WARM_OCEAN_VEGETATION);
                             builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, AquaticPlacements.SEAGRASS_WARM);
@@ -390,9 +390,9 @@ public interface PooBiomes {
                                 Optional.empty(), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0xff00dd)
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0xff44ee)
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x330532)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0xff00dd))
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0xff44ee))
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x330532))
                         .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, this.quickMusic(SoundEvents.MUSIC_CREATIVE))
                         .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
@@ -408,7 +408,7 @@ public interface PooBiomes {
                                 Optional.of(2802176), // grass color override
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x050533)
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x050533))
                         .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
                 this.register(PooBiomes.SKY_ISLANDS, new Biome.BiomeBuilder()
@@ -424,9 +424,9 @@ public interface PooBiomes {
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
                         .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, this.quickMusic(SoundEvents.MUSIC_CREDITS))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0xc9ddfd)
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0xc3d4ee)
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x050533)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0xc9ddfd))
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0xc3d4ee))
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x050533))
                         .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
                 this.register(PooBiomes.SLENDERMAN_LAND, new Biome.BiomeBuilder()
@@ -442,9 +442,9 @@ public interface PooBiomes {
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
                         .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.ASH, 0.01f))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x333333)
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0x555555)
-                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x444444)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x333333))
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x555555))
+                        .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x444444))
                         .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
                 this.register(PooBiomes.DIMWORLD_WET_SKY, new Biome.BiomeBuilder()
@@ -463,8 +463,8 @@ public interface PooBiomes {
                                 new AmbientParticle(ParticleTypes.COPPER_FIRE_FLAME, 0.0002f),
                                 new AmbientParticle(ParticleTypes.FIREFLY, 0.006f)
                         ))
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x555555)
-                        .setAttribute(EnvironmentAttributes.FOG_COLOR, 0x202040)
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x555555))
+                        .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x202040))
                         .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 8f)
                         .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 240f)
                         .generationSettings(BiomeGenerationSettings.EMPTY)
@@ -482,14 +482,14 @@ public interface PooBiomes {
                         BiomeSpecialEffects.GrassColorModifier.NONE
                     ))
                     .setAttribute(EnvironmentAttributes.CLOUD_HEIGHT, 450f)
-                    .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x9b3326)
-                    .setAttribute(EnvironmentAttributes.FOG_COLOR, 0x6b241b)
+                    .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x9b3326))
+                    .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x6b241b))
                     .setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0.8f)
-                    .setAttribute(EnvironmentAttributes.SKY_LIGHT_COLOR, 0xffaaaa)
+                    .setAttribute(EnvironmentAttributes.SKY_LIGHT_COLOR, ARGB.vector3fFromRGB24(0xffaaaa))
                     .setAttribute(EnvironmentAttributes.EYEBLOSSOM_OPEN, TriState.TRUE)
                     .setAttribute(EnvironmentAttributes.PIGLINS_ZOMBIFY, false)
-                    .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0xadadad)
-                    .setAttribute(EnvironmentAttributes.CLOUD_COLOR, 0xaa8d2525)
+                    .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0xadadad))
+                    .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.vector4fFromARGB32(0xaa8d2525))
                     .generationSettings(BiomeGenerationSettings.EMPTY)
                 );
             }
@@ -504,7 +504,7 @@ public interface PooBiomes {
 
             private BiomeGenerationSettings genSettings(Consumer<BiomeGenerationSettings.Builder> consumer) {
                 HolderGetter<PlacedFeature> placedFeatures = this.holderGetter(Registries.PLACED_FEATURE);
-                HolderGetter<ConfiguredWorldCarver<?>> worldCarvers = this.holderGetter(Registries.CONFIGURED_CARVER);
+                HolderGetter<WorldCarver> worldCarvers = this.holderGetter(Registries.CARVER);
                 BiomeGenerationSettings.Builder builder = new BiomeGenerationSettings.Builder(placedFeatures, worldCarvers);
                 consumer.accept(builder);
                 return builder.build();

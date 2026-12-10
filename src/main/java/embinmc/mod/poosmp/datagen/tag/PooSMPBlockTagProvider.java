@@ -2,17 +2,13 @@ package embinmc.mod.poosmp.datagen.tag;
 
 import embinmc.mod.poosmp.block.PooBlockKeys;
 import embinmc.mod.poosmp.block.PooBlockTags;
-import embinmc.mod.poosmp.block.PooBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockItemTags;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.references.BlockIds;
 import net.minecraft.references.BlockItemIds;
-import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -29,6 +25,19 @@ public class PooSMPBlockTagProvider extends FabricTagsProvider.BlockTagsProvider
 
     @Override
     protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
+        this.builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).setReplace(false)
+            .add(PooBlockKeys.MISSINGNO_BLOCK)
+            .add(PooBlockKeys.POOP_BRICKS)
+            .add(PooBlockKeys.ANNOYANCE_SUS)
+            .add(PooBlockKeys.DDE_BLOCK)
+            .add(PooBlockKeys.RED_POO_BLOCK)
+            .add(PooBlockKeys.RIGGED_STONE)
+            .add(PooBlockKeys.ANNOYANCE_DRAGON)
+            .add(PooBlockKeys.ANNOYANCE_DEHEED)
+            .add(PooBlockKeys.DIM_MOSS_BLOCK)
+            .add(PooBlockKeys.POOP_BLOCK)
+            .add(PooBlockKeys.BANKERS_TABLE)
+        ;
         this.builder(BlockTags.MINEABLE_WITH_PICKAXE).setReplace(false)
             .add(PooBlockKeys.MISSINGNO_BLOCK)
             .add(PooBlockKeys.POOP_BRICKS)
@@ -43,6 +52,12 @@ public class PooSMPBlockTagProvider extends FabricTagsProvider.BlockTagsProvider
             .add(PooBlockKeys.ANNOYANCE_DEHEED)
         ;
         this.builder(BlockItemTags.FENCES).setReplace(false)
+            .add(PooBlockKeys.RED_NETHER_BRICK_FENCE)
+        ;
+        this.builder(ConventionalBlockItemTags.FENCES).setReplace(false)
+            .add(PooBlockKeys.RED_NETHER_BRICK_FENCE)
+        ;
+        this.builder(ConventionalBlockItemTags.NETHER_BRICK_FENCES).setReplace(false)
             .add(PooBlockKeys.RED_NETHER_BRICK_FENCE)
         ;
         this.builder(BlockItemTags.STAIRS).setReplace(false)
@@ -75,6 +90,9 @@ public class PooSMPBlockTagProvider extends FabricTagsProvider.BlockTagsProvider
         ;
         this.builder(BlockItemTags.MOSS_BLOCKS).setReplace(false)
             .add(PooBlockKeys.DIM_MOSS_BLOCK)
+        ;
+        this.builder(BlockTags.WASHED_AWAY_BY_FLUIDS)
+            .add(PooBlockKeys.DIM_MOSS_CARPET)
         ;
         this.builder(PooBlockTags.INCORRECT_FOR_RED_POO_TOOLS);
         this.builder(PooBlockTags.INCORRECT_FOR_POOP_STAR_TOOLS);

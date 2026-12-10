@@ -2,15 +2,15 @@ package embinmc.mod.poosmp.datagen.tag;
 
 import embinmc.mod.poosmp.item.PooItemKeys;
 import embinmc.mod.poosmp.item.PooItemTags;
-import embinmc.mod.poosmp.item.PooItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockItemTags;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.references.ItemIds;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.Items;
 import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -27,6 +27,28 @@ public class PooSMPItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
+        this.builder(BlockItemTags.FENCES).setReplace(false)
+            .add(PooItemKeys.RED_NETHER_BRICK_FENCE)
+        ;
+        this.builder(ConventionalBlockItemTags.FENCES).setReplace(false)
+            .add(PooItemKeys.RED_NETHER_BRICK_FENCE)
+        ;
+        this.builder(ConventionalBlockItemTags.NETHER_BRICK_FENCES).setReplace(false)
+            .add(PooItemKeys.RED_NETHER_BRICK_FENCE)
+        ;
+        this.builder(BlockItemTags.STAIRS).setReplace(false)
+            .add(PooItemKeys.POOP_BRICK_STAIRS)
+        ;
+        this.builder(BlockItemTags.SLABS).setReplace(false)
+            .add(PooItemKeys.POOP_BRICK_SLAB)
+        ;
+        this.builder(BlockItemTags.WALLS).setReplace(false)
+            .add(PooItemKeys.POOP_BRICK_WALL)
+        ;
+        this.builder(BlockItemTags.MOSS_BLOCKS).setReplace(false)
+            .add(PooItemKeys.DIM_MOSS_BLOCK)
+        ;
+
         this.builder(ItemTags.SWORDS).setReplace(false)
             .add(PooItemKeys.RED_POO_SWORD)
             .add(PooItemKeys.POOP_STAR_SWORD)

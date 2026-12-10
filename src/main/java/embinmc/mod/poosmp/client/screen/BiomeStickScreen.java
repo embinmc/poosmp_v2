@@ -8,7 +8,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.StringWidget;
@@ -107,8 +107,8 @@ public class BiomeStickScreen extends Screen {
     }
 
     @Override
-    public void render(@NonNull GuiGraphics guiGraphics, int mouseX, int mouseY, float f) {
-        super.render(guiGraphics, mouseX, mouseY, f);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float f) {
+        super.extractRenderState(guiGraphics, mouseX, mouseY, f);
         ItemStack heldItem = Objects.requireNonNull(this.minecraft.player).getMainHandItem();
         BiomeStickComponent component = Objects.requireNonNull(heldItem.get(PooComponents.BIOME_TRANSFORMER));
 
@@ -131,22 +131,22 @@ public class BiomeStickScreen extends Screen {
         this.vRemoveFive.setPosition(buttonAnchorX, buttonAnchorYV + 10);
         this.vRemoveTen.setPosition (buttonAnchorX + buttonXPad, buttonAnchorYV + 10);
 
-        this.hAddOne.render(guiGraphics, mouseX, mouseY, f);
-        this.hAddFive.render(guiGraphics, mouseX, mouseY, f);
-        this.hAddTen.render(guiGraphics, mouseX, mouseY, f);
-        this.hRemoveOne.render(guiGraphics, mouseX, mouseY, f);
-        this.hRemoveFive.render(guiGraphics, mouseX, mouseY, f);
-        this.hRemoveTen.render(guiGraphics, mouseX, mouseY, f);
+        this.hAddOne.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.hAddFive.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.hAddTen.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.hRemoveOne.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.hRemoveFive.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.hRemoveTen.extractRenderState(guiGraphics, mouseX, mouseY, f);
 
-        this.vAddOne.render(guiGraphics, mouseX, mouseY, f);
-        this.vAddFive.render(guiGraphics, mouseX, mouseY, f);
-        this.vAddTen.render(guiGraphics, mouseX, mouseY, f);
-        this.vRemoveOne.render(guiGraphics, mouseX, mouseY, f);
-        this.vRemoveFive.render(guiGraphics, mouseX, mouseY, f);
-        this.vRemoveTen.render(guiGraphics, mouseX, mouseY, f);
+        this.vAddOne.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.vAddFive.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.vAddTen.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.vRemoveOne.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.vRemoveFive.extractRenderState(guiGraphics, mouseX, mouseY, f);
+        this.vRemoveTen.extractRenderState(guiGraphics, mouseX, mouseY, f);
 
-        guiGraphics.drawCenteredString(this.font, "Horizontal Diameter: %,d".formatted(component.horizontalDiameter()), buttonAnchorX + 12, buttonAnchorYH - 24, CommonColors.WHITE);
-        guiGraphics.drawCenteredString(this.font, "Vertical Diameter: %,d".formatted(component.verticalDiameter()), buttonAnchorX + 12, buttonAnchorYV - 24, CommonColors.WHITE);
+        guiGraphics.centeredText(this.font, "Horizontal Diameter: %,d".formatted(component.horizontalDiameter()), buttonAnchorX + 12, buttonAnchorYH - 24, CommonColors.WHITE);
+        guiGraphics.centeredText(this.font, "Vertical Diameter: %,d".formatted(component.verticalDiameter()), buttonAnchorX + 12, buttonAnchorYV - 24, CommonColors.WHITE);
     }
 
     @Override
@@ -214,7 +214,7 @@ public class BiomeStickScreen extends Screen {
             protected final Font font() {
                 return BiomeStickScreen.BiomeStickWidget.this.minecraft.font;
             }
-            protected final int fromCenter(GuiGraphics guiGraphics, int offset) {
+            protected final int fromCenter(GuiGraphicsExtractor guiGraphics, int offset) {
                 return (guiGraphics.guiWidth() / 2) + offset;
             }
             protected final ItemStack heldItem() {
@@ -235,16 +235,16 @@ public class BiomeStickScreen extends Screen {
                 Component id = Component.literal(this.biomeHolder.getRegisteredName()).withStyle(ChatFormatting.DARK_GRAY);
                 this.biomeName = new StringWidget(0, 0, 72, 10, name, BiomeStickWidget.this.minecraft.font) {
                     @Override
-                    protected void renderScrollingStringOverContents(@NonNull ActiveTextCollector activeTextCollector, @NonNull Component component, int i) {
+                    protected void extractScrollingStringOverContents(@NonNull ActiveTextCollector activeTextCollector, @NonNull Component component, int i) {
                         // why 2 pixel offset when scrolling
-                        super.renderScrollingStringOverContents(activeTextCollector, component, 0);
+                        super.extractScrollingStringOverContents(activeTextCollector, component, 0);
                     }
                 };
                 this.biomeId = new StringWidget(0, 0, 72, 10, id, BiomeStickWidget.this.minecraft.font) {
                     @Override
-                    protected void renderScrollingStringOverContents(@NonNull ActiveTextCollector activeTextCollector, @NonNull Component component, int i) {
+                    protected void extractScrollingStringOverContents(@NonNull ActiveTextCollector activeTextCollector, @NonNull Component component, int i) {
                         // why 2 pixel offset when scrolling
-                        super.renderScrollingStringOverContents(activeTextCollector, component, 0);
+                        super.extractScrollingStringOverContents(activeTextCollector, component, 0);
                     }
                 };
                 this.setBiomeButton = Button.builder(Component.literal("Set"), button -> {
@@ -265,19 +265,19 @@ public class BiomeStickScreen extends Screen {
             }
 
             @Override
-            public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float f) {
+            public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float f) {
                 int pos = 50;
                 this.setBiomeButton.setPosition(pos - 36, this.getY() + 5);
-                this.setBiomeButton.active = !this.heldItem().get(PooComponents.BIOME_TRANSFORMER).selectedBiome().key().equals(this.biomeHolder.unwrapKey());
+                this.setBiomeButton.active = !this.heldItem().get(PooComponents.BIOME_TRANSFORMER).selectedBiome().unwrapKey().equals(this.biomeHolder.unwrapKey());
                 this.biomeName.setX(pos);
                 this.biomeName.setY(this.getY() + 4);
                 this.biomeName.setMaxWidth((guiGraphics.guiWidth() / 2) - pos - 7, StringWidget.TextOverflow.SCROLLING);
-                this.biomeName.render(guiGraphics, mouseX, mouseY, f);
+                this.biomeName.extractRenderState(guiGraphics, mouseX, mouseY, f);
                 this.biomeId.setX(pos);
                 this.biomeId.setY(this.getY() + 14);
                 this.biomeId.setMaxWidth((guiGraphics.guiWidth() / 2) - pos - 7, StringWidget.TextOverflow.SCROLLING);
-                this.biomeId.render(guiGraphics, mouseX, mouseY, f);
-                this.setBiomeButton.render(guiGraphics, mouseX, mouseY, f);
+                this.biomeId.extractRenderState(guiGraphics, mouseX, mouseY, f);
+                this.setBiomeButton.extractRenderState(guiGraphics, mouseX, mouseY, f);
                 //guiGraphics.drawString(this.font(), name, 50, this.getY() + 4, CommonColors.WHITE);
                 //guiGraphics.drawString(this.font(), id, 50, this.getY() + 14, CommonColors.WHITE); adwadadadawdaqawdawfdafhbhsyjkrg
             }

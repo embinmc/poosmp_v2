@@ -2,23 +2,25 @@ package embinmc.mod.poosmp.datagen;
 
 import embinmc.mod.poosmp.block.PooBlocks;
 import embinmc.mod.poosmp.item.PooItems;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.UniformGenerator;
 
 import java.util.concurrent.CompletableFuture;
 
-public class PooSMPBlockLootTableProvider extends FabricBlockLootTableProvider {
-    protected PooSMPBlockLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+public class PooSMPBlockLootTableProvider extends FabricBlockLootSubProvider {
+    protected PooSMPBlockLootTableProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(dataOutput, registryLookup);
     }
 
     @Override
     public void generate() {
-        this.createSingleItemTableWithSilkTouch(PooBlocks.POOP_BLOCK, PooItems.POOPLET, ConstantValue.exactly(4f));
+        this.createSingleItemTableWithSilkTouch(PooBlocks.POOP_BLOCK, PooItems.POOPLET, this.constant(4));
         this.dropSelf(PooBlocks.MISSINGNO_BLOCK);
         this.dropSelf(PooBlocks.POOP_BRICKS);
         this.dropSelf(PooBlocks.POOP_BRICK_STAIRS);
@@ -38,7 +40,15 @@ public class PooSMPBlockLootTableProvider extends FabricBlockLootTableProvider {
         this.dropSelf(PooBlocks.DIM_MOSS_BLOCK);
         this.dropSelf(PooBlocks.DIM_MOSS_CARPET);
         this.dropSelf(PooBlocks.DEHEED_ANNOYANCE);
-        this.add(Blocks.GLASS, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, UniformGenerator.between(5f, 9f)));
-        this.add(Blocks.GLASS_PANE, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, UniformGenerator.between(1f, 3f)));
+        this.add(Blocks.GLASS, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, this.uniform(this.constant(5), this.constant(9))));
+        this.add(Blocks.GLASS_PANE, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, this.uniform(this.constant(1), this.constant(3))));
+    }
+
+    public Holder<ContextIntProvider> constant(int value) {
+        return Holder.direct(new ConstantValue(value));
+    }
+
+    public Holder<ContextIntProvider> uniform(Holder<ContextIntProvider> min, Holder<ContextIntProvider> max) {
+        return Holder.direct(new UniformGenerator(min, max));
     }
 }

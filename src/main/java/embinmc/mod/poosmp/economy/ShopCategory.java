@@ -10,13 +10,12 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
-import net.minecraft.resources.RegistryFixedCodec;
+import net.minecraft.core.registries.codec.RegistryFixedCodec;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class ShopCategory {
     public static final MapCodec<ShopCategory> MAP_CODEC = RecordCodecBuilder.mapCodec(sc -> sc.group(
@@ -66,7 +65,7 @@ public class ShopCategory {
     }
 
     public @Nullable ItemValue getItemValue(ItemStack stack) {
-        return this.getItemValue(stack.getItemHolder());
+        return this.getItemValue(stack.typeHolder());
     }
 
     public @Nullable ItemValue getItemValue(Item item) {

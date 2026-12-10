@@ -4,7 +4,7 @@ import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.misc.PooRegistries;
 import embinmc.mod.poosmp.misc.Temporary;
 import embinmc.mod.poosmp.upgrade.*;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
@@ -29,7 +29,7 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class UpgradeProvider extends PooCodecDataProvider<Upgrade> {
-    protected UpgradeProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    protected UpgradeProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(dataOutput, registriesFuture, PooRegistries.Keys.UPGRADE, Upgrade.DIRECT_CODEC);
     }
 

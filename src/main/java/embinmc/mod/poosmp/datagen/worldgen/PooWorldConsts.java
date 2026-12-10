@@ -1,10 +1,6 @@
 package embinmc.mod.poosmp.datagen.worldgen;
 
-import embinmc.mod.poosmp.PooSMPMod;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseRouterData;
 import net.minecraft.world.level.levelgen.NoiseSettings;
 import net.minecraft.world.level.levelgen.OverworldFunctionSet;

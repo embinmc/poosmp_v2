@@ -50,9 +50,9 @@ public class ComponentApplicationRecipe extends SimpleSmithingRecipe {
     public static final RecipeSerializer<ComponentApplicationRecipe> SERIALIZER = new SimpleRecipeSerializer<>(CODEC, STREAM_CODEC);
 
     @Override
-    public @NonNull ItemStack assemble(SmithingRecipeInput input, HolderLookup.@NonNull Provider provider) {
+    public ItemStack assemble(SmithingRecipeInput input) {
         input.base().copy();
-        ItemStack itemStack = new ItemStack(input.base().getItemHolder(), input.base().getCount(), input.base().getComponentsPatch());
+        ItemStack itemStack = new ItemStack(input.base().typeHolder(), input.base().getCount(), input.base().getComponentsPatch());
         itemStack.applyComponents(this.componentPatch);
         return itemStack;
     }

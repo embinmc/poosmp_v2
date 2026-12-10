@@ -3,7 +3,7 @@ package embinmc.mod.poosmp.item;
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.misc.PooPaintings;
 import embinmc.mod.poosmp.misc.PooUtil;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class PooItemGroups {
     public static void register() {
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PooSMPMod.id("poosmp_items"), FabricItemGroup.builder()
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PooSMPMod.id("poosmp_items"), FabricCreativeModeTab.builder()
                 .icon(PooItems.POOPLET::getDefaultInstance)
                 .title(Component.literal("PooSMP"))
                 .displayItems((itemDisplayParameters, output) -> {

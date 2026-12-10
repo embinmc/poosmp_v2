@@ -259,7 +259,7 @@ public class PooSMPModelProvider extends FabricModelProvider {
             TrimMaterials.Palette palette = trimPaletteReplacements.getOrDefault(material.palette(), material.palette());
             Material trimOverlayTexture = new Material(slotTrimPrefix.withSuffix("_" + palette.suffix()));
             ItemModel.Unbaked trimModel;
-            this.img.generateLayeredItem(trimModelLocation, itemTexture, trimOverlayTexture);
+            this.generatedLayeredHandheld(trimModelLocation, itemTexture, trimOverlayTexture);
             trimModel = ItemModelUtils.plainModel(trimModelLocation);
 
             cases.add(ItemModelUtils.when(material.materialKey(), trimModel));
@@ -270,5 +270,9 @@ public class PooSMPModelProvider extends FabricModelProvider {
         untrimmedModel = ItemModelUtils.plainModel(modelLocation);
 
         this.img.itemModelOutput.accept(item, ItemModelUtils.select(new TrimMaterialProperty(), untrimmedModel, cases));
+    }
+
+    public Identifier generatedLayeredHandheld(Identifier target, Material layer0, Material layer1) {
+        return TWO_LAYERED_HANDHELD.create(target, TextureMapping.layered(layer0, layer1), this.img.modelOutput);
     }
 }

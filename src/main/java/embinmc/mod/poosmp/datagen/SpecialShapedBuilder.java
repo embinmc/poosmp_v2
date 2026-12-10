@@ -40,9 +40,12 @@ public class SpecialShapedBuilder implements RecipeBuilder {
     protected SpecialShapedBuilder(HolderGetter<Item> items, RecipeCategory category, ItemStackTemplate result) {
         this.items = items;
         this.category = category;
-        if (result.get(PooComponents.FROM_CREATIVE) != null)
-            result.apply(DataComponentPatch.builder().set(PooComponents.FROM_CREATIVE, false).build());
-        this.result = result;
+        this.result = new ItemStackTemplate(
+            result.item(), result.count(),
+            DataComponentPatch.builder()
+                .set(PooComponents.FROM_CREATIVE, false)
+                .build()
+        );
     }
 
     @Override

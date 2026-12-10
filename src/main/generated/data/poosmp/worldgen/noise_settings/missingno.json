@@ -21,7 +21,7 @@
       "label": "E"
     },
     {
-      "function": "minecraft:overworld_large_biomes/depth",
+      "function": "poosmp:depth",
       "label": "D"
     },
     {
@@ -67,7 +67,7 @@
   "noise_router": {
     "chunk_surface_level": "minecraft:overworld_large_biomes/chunk_surface_level",
     "continents": "minecraft:overworld_large_biomes/continents",
-    "depth": "minecraft:overworld_large_biomes/depth",
+    "depth": "poosmp:depth",
     "erosion": "minecraft:overworld_large_biomes/erosion",
     "final_density": "poosmp:final_density",
     "ridges": "minecraft:overworld/ridges",

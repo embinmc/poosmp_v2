@@ -17,7 +17,7 @@ public interface PooWorldConsts {
         NoiseRouterData.LARGE_OVERWORLD_FUNCTIONS.offset(),
         NoiseRouterData.LARGE_OVERWORLD_FUNCTIONS.factor(),
         NoiseRouterData.LARGE_OVERWORLD_FUNCTIONS.jaggedness(),
-        NoiseRouterData.LARGE_OVERWORLD_FUNCTIONS.depth(),
+        PooDensityFunctions.DEPTH,
         PooDensityFunctions.SLOPED_CHEESE,
         NoiseRouterData.LARGE_OVERWORLD_FUNCTIONS.preliminarySurfaceLevel(),
         NoiseRouterData.LARGE_OVERWORLD_FUNCTIONS.chunkSurfaceLevel(),

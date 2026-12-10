@@ -16,6 +16,7 @@ public interface PooDensityFunctions {
     ResourceKey<DensityFunction> CAVE_NOODLE = create("caves/noodle");
     ResourceKey<DensityFunction> SLOPED_CHEESE = create("sloped_cheese");
     ResourceKey<DensityFunction> FINAL_DENSITY = create("final_density");
+    ResourceKey<DensityFunction> DEPTH = create("depth");
 
     private static ResourceKey<DensityFunction> create(String id) {
         return ResourceKey.create(Registries.DENSITY_FUNCTION, PooSMPMod.id(id));
@@ -62,6 +63,17 @@ public interface PooDensityFunctions {
                 DensityFunctions.beardifier()
             )
         );
+        context.register(DEPTH, DensityFunctions.rangeChoice(
+            NoiseRouterData.getFunction(functions, NoiseRouterData.Y),
+            -128, 0,
+            DensityFunctions.constant(-1f),
+            DensityFunctions.rangeChoice(
+                NoiseRouterData.getFunction(functions, NoiseRouterData.Y),
+                380, 512,
+                DensityFunctions.constant(1f),
+                DensityFunctions.constant(0f)
+            )
+        ));
     }
 
     private static DensityFunction underground(

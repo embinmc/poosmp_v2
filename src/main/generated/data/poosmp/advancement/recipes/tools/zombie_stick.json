@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:zombie_stick"
+        "recipes": "poosmp:zombie_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:dim_moss_carpet"
+        "recipes": "poosmp:dim_moss_carpet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

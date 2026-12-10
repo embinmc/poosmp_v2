@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:disc_stonecutting/stereo_madness"
+        "recipes": "poosmp:disc_stonecutting/stereo_madness"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

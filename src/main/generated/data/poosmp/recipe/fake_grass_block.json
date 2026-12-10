@@ -11,6 +11,9 @@
     " # "
   ],
   "result": {
+    "components": {
+      "poosmp:from_creative": false
+    },
     "count": 4,
     "id": "poosmp:fake_grass_block"
   }

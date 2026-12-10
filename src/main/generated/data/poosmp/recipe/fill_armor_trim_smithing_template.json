@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "poosmp:diamond_shard",
     "3": "minecraft:copper_ingot"
@@ -11,7 +10,9 @@
     "333"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "poosmp:fill_armor_trim_smithing_template"
   }
 }

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "#poosmp:bank_notes",
     "3": "#minecraft:planks"
@@ -11,7 +10,9 @@
     "33"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "poosmp:bankers_table"
   }
 }

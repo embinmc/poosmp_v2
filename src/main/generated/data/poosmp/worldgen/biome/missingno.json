@@ -7,6 +7,13 @@
         "sound": "minecraft:music.creative"
       }
     },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {}
+      },
+      "modifier": "overlay"
+    },
     "minecraft:visual/fog_color": "#ff44ee",
     "minecraft:visual/sky_color": "#ff00dd",
     "minecraft:visual/water_fog_color": "#330532"
@@ -19,16 +26,5 @@
   },
   "features": [],
   "has_precipitation": false,
-  "spawn_costs": {},
-  "spawners": {
-    "ambient": [],
-    "axolotls": [],
-    "creature": [],
-    "misc": [],
-    "monster": [],
-    "underground_water_creature": [],
-    "water_ambient": [],
-    "water_creature": []
-  },
   "temperature": 1.2
 }

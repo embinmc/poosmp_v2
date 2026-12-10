@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:blank_music_disc"
+        "recipes": "poosmp:blank_music_disc"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

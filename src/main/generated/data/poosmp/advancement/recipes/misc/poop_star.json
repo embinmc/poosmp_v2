@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:poop_star"
+        "recipes": "poosmp:poop_star"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

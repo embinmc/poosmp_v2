@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:jumpscare_stick"
+        "recipes": "poosmp:jumpscare_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

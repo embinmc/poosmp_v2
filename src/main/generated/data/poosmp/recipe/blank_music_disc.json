@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "minecraft:iron_nugget",
     "3": "minecraft:gold_nugget"
@@ -11,7 +10,9 @@
     "###"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "poosmp:blank_music_disc"
   }
 }

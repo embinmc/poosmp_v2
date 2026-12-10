@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:wedding_ring"
+        "recipes": "poosmp:wedding_ring"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

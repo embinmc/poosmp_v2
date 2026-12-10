@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:null_stick"
+        "recipes": "poosmp:null_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

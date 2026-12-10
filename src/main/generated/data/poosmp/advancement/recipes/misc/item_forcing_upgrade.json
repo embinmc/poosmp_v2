@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:item_forcing_upgrade"
+        "recipes": "poosmp:item_forcing_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

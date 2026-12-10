@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:disc_stonecutting/endlessly"
+        "recipes": "poosmp:disc_stonecutting/endlessly"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

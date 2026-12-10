@@ -9,7 +9,9 @@
     "##"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "minecraft:red_nether_bricks"
   }
 }

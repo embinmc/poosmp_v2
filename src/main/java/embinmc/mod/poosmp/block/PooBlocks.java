@@ -74,13 +74,13 @@ public interface PooBlocks {
             properties -> new BonemealableFeaturePlacerBlock(PooFeatures.DIM_MOSS_PATCH_BONEMEAL, properties),
             properties()
                     .mapColor(MapColor.COLOR_GRAY)
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
                     .sound(SoundType.MOSS)
                     .strength(0.1f)
     );
     Block DIM_MOSS_CARPET = register(PooBlockKeys.DIM_MOSS_CARPET, CarpetBlock::new, properties()
             .mapColor(MapColor.COLOR_GRAY).strength(0.1f)
-            .sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.DESTROY)
+            .sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.POPPED)
     );
     Block DEHEED_ANNOYANCE = registerAnnoyance(PooBlockKeys.ANNOYANCE_DEHEED, Annoyances.DEHEED, MapColor.TERRACOTTA_WHITE, Annoyances::onSoundDeheed);
 

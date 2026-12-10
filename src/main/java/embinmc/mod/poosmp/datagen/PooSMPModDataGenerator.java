@@ -33,8 +33,6 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 
 		pack.addProvider(PooSMPRegistriesProvider::new);
 
-		pack.addProvider(UpgradeProvider::new);
-
 		pack.addProvider(PooSMPBlockLootTableProvider::new);
 		pack.addProvider(PooSMPRecipeProvider::new);
 		pack.addProvider(PooSMPModelProvider::new);

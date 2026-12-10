@@ -106,10 +106,10 @@ public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter
             });
             if (result.right().isPresent()) {
                 serverPlayer.sendOverlayMessage(Component.literal(result.right().orElseThrow().getMessage()).withStyle(ChatFormatting.RED));
-                serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ANVIL_DESTROY, SoundSource.PLAYERS);
+                serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ANVIL_DESTROY, SoundSource.PLAYERS, 0.4f, 0.9f);
             }
         }
-        player.getCooldowns().addCooldown(stackInHand, 2);
+        player.getCooldowns().addCooldown(stackInHand, 4);
         player.awardStat(Stats.ITEM_USED.get(stackInHand.getItem()));
         return InteractionResult.SUCCESS;
     }

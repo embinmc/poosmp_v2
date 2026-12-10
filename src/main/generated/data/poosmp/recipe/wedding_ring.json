@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "poosmp:ring",
     "3": "minecraft:diamond"
@@ -10,7 +9,9 @@
     "#"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "poosmp:wedding_ring"
   }
 }

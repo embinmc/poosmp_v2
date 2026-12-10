@@ -1,6 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
-	id 'maven-publish'
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
 repositories {
@@ -32,21 +31,20 @@ fabricApi {
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings loom.officialMojangMappings()
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	modImplementation "maven.modrinth:embin-strange_items:1.5.0-fabric,1.21.11"
-	//modImplementation "maven.modrinth:trinkets-updated:DHE2OnLP"
-	modImplementation "maven.modrinth:travelersbackpack:XbEGJQSG"
+	implementation "maven.modrinth:embin-strange_items:59r8PFWb" // 2.1.0
+	//implementation "maven.modrinth:trinkets-updated:DHE2OnLP"
+	implementation "maven.modrinth:travelersbackpack:bq2W3Gok" // 26.3-11.4.7
 
-	modImplementation "maven.modrinth:forge-config-api-port:uXrWPsCu"
+	implementation "maven.modrinth:forge-config-api-port:JpKvrr9J" // 26.3.1
 	api 'com.electronwill.night-config:core:3.8.1'
 	api 'com.electronwill.night-config:toml:3.8.1'
 
-	include "maven.modrinth:embin-strange_items:1.5.0-fabric,1.21.11"
+	include "maven.modrinth:embin-strange_items:59r8PFWb"
 }
 
 loom {
@@ -63,7 +61,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = 25
 }
 
 java {
@@ -72,8 +70,8 @@ java {
 	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {

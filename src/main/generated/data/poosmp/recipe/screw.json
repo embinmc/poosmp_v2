@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "minecraft:iron_ingot",
     "3": "minecraft:iron_nugget"
@@ -11,7 +10,9 @@
     "3"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "poosmp:screw"
   }
 }

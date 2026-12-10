@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:disc_stonecutting/bliss_instrumental"
+        "recipes": "poosmp:disc_stonecutting/bliss_instrumental"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:poop_bricks_from_poop_brick_slab_stonecutting"
+        "recipes": "poosmp:poop_bricks_from_poop_brick_slab_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

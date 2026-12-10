@@ -6,6 +6,6 @@ import net.minecraft.client.Minecraft;
 public class ClientComponent {
     static void openBiomeStickScreen() {
         // cant reference screen class in biome stick component, will crash on server startup
-        Minecraft.getInstance().setScreen(new BiomeStickScreen());
+        Minecraft.getInstance().gui.setScreen(new BiomeStickScreen());
     }
 }

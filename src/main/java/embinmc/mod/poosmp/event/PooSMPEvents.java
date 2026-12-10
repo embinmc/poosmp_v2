@@ -10,7 +10,7 @@ import embinmc.mod.poosmp.upgrade.Upgrade;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.item.v1.ComponentTooltipAppenderRegistry;
+import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -22,6 +22,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.cow.CowSoundVariants;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 import java.util.Objects;
@@ -56,10 +57,11 @@ public class PooSMPEvents {
                 }
         );
 
-        ComponentTooltipAppenderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.DECODE_EXCEPTION);
-        ComponentTooltipAppenderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.REQUESTED_DISC);
-        ComponentTooltipAppenderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.BIOME_TRANSFORMER);
-        ComponentTooltipAppenderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.MOB_SUMMONER);
+
+        ItemComponentTooltipProviderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.DECODE_EXCEPTION);
+        ItemComponentTooltipProviderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.REQUESTED_DISC);
+        ItemComponentTooltipProviderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.BIOME_TRANSFORMER);
+        ItemComponentTooltipProviderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.MOB_SUMMONER);
         ItemUseComponents.register();
 
         /// [Upgrade#onRespawn(int, ServerPlayer)]
@@ -71,7 +73,7 @@ public class PooSMPEvents {
         });
 
         /// [Upgrade#onTick(int, ServerPlayer)]
-        embin.strangeitems.event.ServerPlayerEvents.ON_TICK.register(serverPlayer -> {
+        embinmc.mod.strangeitems.event.ServerPlayerEvents.ON_TICK.register(serverPlayer -> {
             if (serverPlayer.tickCount % 5 == 0)
                 PooSavedData.syncToClient(serverPlayer);
             Upgrade.withPurchasedUpgrades(serverPlayer, (upgradeHolder, bought) -> {
@@ -138,7 +140,7 @@ public class PooSMPEvents {
                     server.getPlayerList().broadcastSystemMessage(Component.literal("SUPER POOP EVENT: STARTING IN 67 YEARS!!!!!").withColor(0xFF0000), false);
                     server.getPlayerList().getPlayers().forEach(player -> {
                         player.giveExperiencePoints(4000);
-                        player.level().playSound(null, player.blockPosition(), SoundEvents.COW_DEATH, SoundSource.HOSTILE);
+                        player.level().playSound(null, player.blockPosition(), SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).deathSound().value(), SoundSource.HOSTILE);
                         player.level().playSound(null, player.blockPosition(), SoundEvents.HORSE_DEATH, SoundSource.HOSTILE);
                         player.level().playSound(null, player.blockPosition(), SoundEvents.SHEEP_DEATH, SoundSource.HOSTILE);
                         player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_DEATH, SoundSource.HOSTILE);

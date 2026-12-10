@@ -19,6 +19,7 @@ import net.minecraft.resources.Identifier;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.dimension.LevelStem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -51,8 +52,8 @@ public class PooSMPMod implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext, commandSelection) -> {
 			PooSMPCommands.register(dispatcher, commandBuildContext);
 		});
-		PooSMPVillagers.init();
-		TradeConstructors.register_villager_trades();
+		//PooSMPVillagers.init();
+		//TradeConstructors.register_villager_trades();
 	}
 
 	public static Identifier id(String path) {

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:totem_of_health"
+        "recipes": "poosmp:totem_of_health"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

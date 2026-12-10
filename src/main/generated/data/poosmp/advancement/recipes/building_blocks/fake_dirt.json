@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:fake_dirt"
+        "recipes": "poosmp:fake_dirt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

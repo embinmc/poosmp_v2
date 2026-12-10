@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:rigged_stone"
+        "recipes": "poosmp:rigged_stone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

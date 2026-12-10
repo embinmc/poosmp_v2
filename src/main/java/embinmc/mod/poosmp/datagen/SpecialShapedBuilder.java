@@ -4,15 +4,17 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import embinmc.mod.poosmp.item.component.PooComponents;
 import net.minecraft.advancements.*;
-import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
+import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipe;
@@ -24,29 +26,31 @@ import org.jspecify.annotations.Nullable;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 public class SpecialShapedBuilder implements RecipeBuilder {
-    protected final HolderGetter<Item> items;
-    protected final RecipeCategory category;
-    protected final ItemStack result;
-    protected final List<String> rows = Lists.newArrayList();
-    protected final Map<Character, Ingredient> key = Maps.newLinkedHashMap();
-    protected final Map<String, Criterion<?>> criteria = new LinkedHashMap<>();
-    protected @Nullable String group;
-    protected boolean showNotification = true;
+    private final HolderGetter<Item> items;
+    private final RecipeCategory category;
+    private final ItemStackTemplate result;
+    private final List<String> rows = Lists.newArrayList();
+    private final Map<Character, Ingredient> key = Maps.newLinkedHashMap();
+    private final RecipeUnlockAdvancementBuilder advancementBuilder = new RecipeUnlockAdvancementBuilder();
+    private @Nullable String group;
+    private boolean showNotification = true;
 
-    protected SpecialShapedBuilder(HolderGetter<Item> items, RecipeCategory category, ItemStack result) {
+    protected SpecialShapedBuilder(HolderGetter<Item> items, RecipeCategory category, ItemStackTemplate result) {
         this.items = items;
         this.category = category;
-        if (result.has(PooComponents.FROM_CREATIVE))
-            result.set(PooComponents.FROM_CREATIVE, false);
-        this.result = result;
+        this.result = new ItemStackTemplate(
+            result.item(), result.count(),
+            DataComponentPatch.builder()
+                .set(PooComponents.FROM_CREATIVE, false)
+                .build()
+        );
     }
 
     @Override
     public @NonNull SpecialShapedBuilder unlockedBy(@NonNull String string, @NonNull Criterion<?> criterion) {
-        this.criteria.put(string, criterion);
+        this.advancementBuilder.unlockedBy(string, criterion);
         return this;
     }
 
@@ -57,8 +61,8 @@ public class SpecialShapedBuilder implements RecipeBuilder {
     }
 
     @Override
-    public @NonNull Item getResult() {
-        return this.result.getItem();
+    public @Nullable ResourceKey<Recipe<?>> defaultId() {
+        return RecipeBuilder.getDefaultRecipeId(this.result);
     }
 
     public SpecialShapedBuilder define(Character character, TagKey<Item> tagKey) {
@@ -101,28 +105,11 @@ public class SpecialShapedBuilder implements RecipeBuilder {
     }
 
     @Override
-    public void save(@NonNull RecipeOutput recipeOutput, @NonNull ResourceKey<Recipe<?>> resourceKey) {
-        ShapedRecipePattern shapedRecipePattern = ShapedRecipePattern.of(this.key, this.rows);
-        Advancement.Builder builder;
-        if (this.criteria.isEmpty()) {
-            builder = null;
-        } else {
-             builder = recipeOutput.advancement()
-                    .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(resourceKey))
-                    .rewards(AdvancementRewards.Builder.recipe(resourceKey))
-                    .requirements(AdvancementRequirements.Strategy.OR);
-             this.criteria.forEach(builder::addCriterion);
-        }
-        ShapedRecipe shapedRecipe = new ShapedRecipe(
-                Objects.requireNonNullElse(this.group, ""),
-                RecipeBuilder.determineBookCategory(this.category),
-                shapedRecipePattern,
-                this.result.copy(),
-                this.showNotification
+    public void save(@NonNull RecipeOutput output, @NonNull ResourceKey<Recipe<?>> resourceKey) {
+        ShapedRecipePattern pattern = ShapedRecipePattern.of(this.key, this.rows);
+        ShapedRecipe recipe = new ShapedRecipe(
+            RecipeBuilder.createCraftingCommonInfo(this.showNotification), RecipeBuilder.createCraftingBookInfo(this.category, this.group), pattern, this.result
         );
-        AdvancementHolder adv = builder == null ?
-                null :
-                builder.build(resourceKey.identifier().withPrefix("recipes/" + this.category.getFolderName() + "/"));
-        recipeOutput.accept(resourceKey, shapedRecipe, adv);
+        output.accept(resourceKey, recipe, this.advancementBuilder.build(output, resourceKey, this.category));
     }
 }

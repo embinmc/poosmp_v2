@@ -1,5 +1,5 @@
 package embinmc.mod.poosmp.misc;
-
+/*
 import com.google.common.collect.ImmutableSet;
 import embinmc.mod.poosmp.PooSMPMod;
 import net.minecraft.core.Registry;
@@ -19,7 +19,7 @@ public class PooSMPVillagers {
 
     private static VillagerProfession register(ResourceKey<VillagerProfession> name, ResourceKey<PoiType> type, SoundEvent sound_event) {
         return Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, name,
-                new VillagerProfession(Component.literal(name.identifier().getPath()), entry -> entry.is(type),
+                new VillagerProfession(entry -> entry.is(type),
                         entry -> entry.is(type), ImmutableSet.of(),
                         ImmutableSet.of(), sound_event));
     }
@@ -28,3 +28,5 @@ public class PooSMPVillagers {
         PooSMPMod.LOGGER.info("Registering PooSMP Villagers");
     }
 }
+
+ */

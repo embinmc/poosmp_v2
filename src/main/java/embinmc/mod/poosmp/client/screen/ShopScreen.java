@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.EditBox;
@@ -79,10 +79,10 @@ public class ShopScreen extends Screen {
     }
 
     @Override
-    public void render(@NonNull GuiGraphics guiGraphics, int i, int j, float f) {
-        super.render(guiGraphics, i, j, f);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+        super.extractRenderState(guiGraphics, i, j, f);
         if (this.shopCategoryWidget.totalVisible == 0) {
-            guiGraphics.drawCenteredString(this.font, "Nothing found, bud...", guiGraphics.guiWidth() / 2, guiGraphics.guiHeight() / 2, 0x999999);
+            guiGraphics.centeredText(this.font, "Nothing found, bud...", guiGraphics.guiWidth() / 2, guiGraphics.guiHeight() / 2, 0x999999);
         }
     }
 
@@ -137,8 +137,8 @@ public class ShopScreen extends Screen {
         }
 
         @Override
-        public void renderWidget(@NonNull GuiGraphics guiGraphics, int mouseX, int mouseY, float f) {
-            super.renderWidget(guiGraphics, mouseX, mouseY, f);
+        public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float f) {
+            super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, f);
             AbstractEntry hovered = this.getHovered();
             if (hovered == null)
                 return;
@@ -158,7 +158,7 @@ public class ShopScreen extends Screen {
             protected final Font font() {
                 return ShopCategoryWidget.this.minecraft.font;
             }
-            protected final int fromCenter(GuiGraphics guiGraphics, int offset) {
+            protected final int fromCenter(GuiGraphicsExtractor guiGraphics, int offset) {
                 return (guiGraphics.guiWidth() / 2) + offset;
             }
             protected abstract String searchTerm(final String currentSearch);
@@ -183,8 +183,8 @@ public class ShopScreen extends Screen {
             }
 
             @Override
-            public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float f) {
-                guiGraphics.drawCenteredString(this.font(), this.shopCategory.value().displayName(), guiGraphics.guiWidth() / 2, this.getY() + 10, CommonColors.WHITE);
+            public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float f) {
+                guiGraphics.centeredText(this.font(), this.shopCategory.value().displayName(), guiGraphics.guiWidth() / 2, this.getY() + 10, CommonColors.WHITE);
             }
 
             @Override
@@ -232,21 +232,21 @@ public class ShopScreen extends Screen {
             }
 
             @Override
-            public void renderContent(@NonNull GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float f) {
+            public void extractContent(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float f) {
                 this.buyOne.setPosition(this.fromCenter(guiGraphics, 4), this.getY() + 4);
                 this.buyStack.setPosition(this.fromCenter(guiGraphics, 64), this.getY() + 4);
                 guiGraphics.fill(this.getX(), this.getY() + 1, this.getX() + this.getWidth(), this.getY() + this.getHeight() - 1, 0x44FFAAFF);
                 guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, this.fromCenter(guiGraphics, -112) - 1, this.getY() + 3, 18, 18);
-                guiGraphics.renderFakeItem(this.item.value().getDefaultInstance(), this.fromCenter(guiGraphics, -112), this.getY() + 4);
+                guiGraphics.fakeItem(this.item.value().getDefaultInstance(), this.fromCenter(guiGraphics, -112), this.getY() + 4);
                 ItemValue value = this.shopCategory.value().getItemValue(this.item);
-                guiGraphics.drawCenteredString(this.font(), "$%,.2f".formatted(value == null ? -1 : value.price()), this.fromCenter(guiGraphics, -48), this.getY() + 8, CommonColors.WHITE);
-                this.buyOne.render(guiGraphics, mouseX, mouseY, f);
-                this.buyStack.render(guiGraphics, mouseX, mouseY, f);
+                guiGraphics.centeredText(this.font(), "$%,.2f".formatted(value == null ? -1 : value.price()), this.fromCenter(guiGraphics, -48), this.getY() + 8, CommonColors.WHITE);
+                this.buyOne.extractRenderState(guiGraphics, mouseX, mouseY, f);
+                this.buyStack.extractRenderState(guiGraphics, mouseX, mouseY, f);
             }
 
             @Override
             protected String searchTerm(String currentSearch) {
-                return currentSearch.contains(":") ? this.item.getRegisteredName() : this.item.value().getName().getString().toLowerCase();
+                return currentSearch.contains(":") ? this.item.getRegisteredName() : this.item.value().getDefaultInstance().getItemName().getString().toLowerCase();
             }
         }
     }

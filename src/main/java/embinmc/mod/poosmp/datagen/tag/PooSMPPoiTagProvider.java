@@ -1,8 +1,8 @@
 package embinmc.mod.poosmp.datagen.tag;
 
 import embinmc.mod.poosmp.misc.PooSMPPoi;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.PoiTypeTags;
@@ -11,13 +11,15 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
-public class PooSMPPoiTagProvider extends FabricTagProvider<PoiType> {
-    public PooSMPPoiTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+public class PooSMPPoiTagProvider extends FabricTagsProvider<PoiType> {
+    public PooSMPPoiTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, Registries.POINT_OF_INTEREST_TYPE, registriesFuture);
     }
 
     @Override
     protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
-        this.builder(PoiTypeTags.ACQUIRABLE_JOB_SITE).add(PooSMPPoi.BANKER_KEY);
+        this.builder(PoiTypeTags.ACQUIRABLE_JOB_SITE)
+            .add(PooSMPPoi.BANKER_KEY)
+        ;
     }
 }

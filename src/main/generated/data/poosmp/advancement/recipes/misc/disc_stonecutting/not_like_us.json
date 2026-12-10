@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:disc_stonecutting/not_like_us"
+        "recipes": "poosmp:disc_stonecutting/not_like_us"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

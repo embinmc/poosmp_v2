@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "minecraft:gold_block",
     "3": "minecraft:golden_apple",
@@ -12,7 +11,9 @@
     "4#4"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "minecraft:enchanted_golden_apple"
   }
 }

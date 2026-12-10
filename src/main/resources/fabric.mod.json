@@ -30,11 +30,11 @@
 		"poosmp.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": ">=1.21.11-rc.1",
-		"java": ">=21",
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.3-rc.1",
+		"java": ">=25",
 		"fabric-api": "*",
-		"strangeitems": ">=1.5.0"
+		"strangeitems": ">=2.1.0"
 	},
 	"suggests": {
 		"travelersbackpack": "*"

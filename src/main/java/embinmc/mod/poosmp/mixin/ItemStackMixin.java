@@ -29,10 +29,10 @@ import java.util.function.Consumer;
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin {
     @WrapOperation(method = "inventoryTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/Item;inventoryTick(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/EquipmentSlot;)V"))
-    private void poosmp$wrapInventoryTick(Item instance, ItemStack itemStack, ServerLevel serverLevel, Entity entity, EquipmentSlot equipmentSlot, Operation<Void> original) {
-        if (PooItemEvents.INVENTORY_TICK_PRE_ITEM.invoker().onTick(itemStack, serverLevel, entity, equipmentSlot)) {
-            original.call(instance, itemStack, serverLevel, entity, equipmentSlot);
-            PooItemEvents.INVENTORY_TICK_POST_ITEM.invoker().onTick(itemStack, serverLevel, entity, equipmentSlot);
+    private void poosmp$wrapInventoryTick(Item instance, ItemStack itemStack, ServerLevel level, Entity owner, EquipmentSlot slot, Operation<Void> original) {
+        if (PooItemEvents.INVENTORY_TICK_PRE_ITEM.invoker().onTick(itemStack, level, owner, slot)) {
+            original.call(instance, itemStack, level, owner, slot);
+            PooItemEvents.INVENTORY_TICK_POST_ITEM.invoker().onTick(itemStack, level, owner, slot);
         }
     }
 
@@ -45,23 +45,23 @@ public abstract class ItemStackMixin {
     }
 
     @WrapOperation(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/Item;appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V"))
-    private void poosmp$addValueToTooltip(Item instance, ItemStack itemStack, Item.TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag, Operation<Void> original) {
-        original.call(instance, itemStack, tooltipContext, tooltipDisplay, consumer, tooltipFlag);
+    private void poosmp$addValueToTooltip(Item instance, ItemStack itemStack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag, Operation<Void> original) {
+        original.call(instance, itemStack, context, display, builder, tooltipFlag);
         if (itemStack.has(PooComponents.CHEQUE)) {
             double value = itemStack.get(PooComponents.CHEQUE);
             String formatted = "Worth $%,.2f".formatted(value);
             Component sellText = Component.literal(formatted).withStyle(ChatFormatting.GRAY);
-            consumer.accept(sellText);
+            builder.accept(sellText);
             return;
         }
-        if (tooltipContext.registries() == null || itemStack.is(PooItemTags.DOESNT_SHOW_SELL_VALUE_TOOLTIP))
+        if (context.registries() == null || itemStack.is(PooItemTags.DOESNT_SHOW_SELL_VALUE_TOOLTIP))
             return;
-        Optional<ItemValue> optionalValue = PooUtil.getValueOfStack(itemStack, tooltipContext.registries());
+        Optional<ItemValue> optionalValue = PooUtil.getValueOfStack(itemStack, context.registries());
         if (optionalValue.isEmpty())
             return;
         ItemValue value = optionalValue.orElseThrow();
         String formatted = "Sells for $%,.2f".formatted(value.sellValue());
         Component sellText = Component.literal(formatted).withStyle(ChatFormatting.GRAY);
-        consumer.accept(sellText);
+        builder.accept(sellText);
     }
 }

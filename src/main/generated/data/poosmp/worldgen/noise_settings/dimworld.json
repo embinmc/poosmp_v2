@@ -1,0 +1,124 @@
+{
+  "debug_functions": [
+    {
+      "function": "poosmp:final_density",
+      "label": "N"
+    },
+    {
+      "function": "minecraft:overworld_large_biomes/temperature",
+      "label": "T"
+    },
+    {
+      "function": "minecraft:overworld_large_biomes/vegetation",
+      "label": "V"
+    },
+    {
+      "function": "minecraft:overworld_large_biomes/continents",
+      "label": "C"
+    },
+    {
+      "function": "minecraft:overworld_large_biomes/erosion",
+      "label": "E"
+    },
+    {
+      "function": "minecraft:overworld_large_biomes/depth",
+      "label": "D"
+    },
+    {
+      "function": "minecraft:overworld/ridges",
+      "label": "W"
+    },
+    {
+      "function": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:abs",
+            "input": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:abs",
+                "input": "minecraft:overworld/ridges"
+              },
+              "right": -0.6666667
+            }
+          },
+          "right": -0.33333334
+        },
+        "right": -3.0
+      },
+      "label": "PV"
+    },
+    {
+      "function": "minecraft:overworld_large_biomes/preliminary_surface_level",
+      "label": "PS"
+    }
+  ],
+  "default_block": "minecraft:stone",
+  "default_fluid": "minecraft:water",
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "material_rule": "poosmp:dimworld",
+  "noise": {
+    "height": 640,
+    "min_y": -128
+  },
+  "noise_router": {
+    "chunk_surface_level": "minecraft:overworld_large_biomes/chunk_surface_level",
+    "continents": "minecraft:overworld_large_biomes/continents",
+    "depth": "minecraft:overworld_large_biomes/depth",
+    "erosion": "minecraft:overworld_large_biomes/erosion",
+    "final_density": "poosmp:final_density",
+    "ridges": "minecraft:overworld/ridges",
+    "temperature": "minecraft:overworld_large_biomes/temperature",
+    "vegetation": "minecraft:overworld_large_biomes/vegetation"
+  },
+  "sea_level": 63,
+  "spawn_target": [
+    {
+      "minecraft:overworld/ridges": [
+        -1.0,
+        -0.16
+      ],
+      "minecraft:overworld_large_biomes/continents": [
+        -0.11,
+        1.0
+      ],
+      "minecraft:overworld_large_biomes/erosion": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld_large_biomes/temperature": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld_large_biomes/vegetation": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "minecraft:overworld/ridges": [
+        0.16,
+        1.0
+      ],
+      "minecraft:overworld_large_biomes/continents": [
+        -0.11,
+        1.0
+      ],
+      "minecraft:overworld_large_biomes/erosion": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld_large_biomes/temperature": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld_large_biomes/vegetation": [
+        -1.0,
+        1.0
+      ]
+    }
+  ]
+}

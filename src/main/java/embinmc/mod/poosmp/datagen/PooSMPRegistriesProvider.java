@@ -4,10 +4,10 @@ import embinmc.mod.poosmp.item.PooEnchantments;
 import embinmc.mod.poosmp.misc.Marriage;
 import embinmc.mod.poosmp.misc.PooDamageTypes;
 import embinmc.mod.poosmp.misc.PooRegistries;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
-import net.minecraft.advancements.criterion.DamageSourcePredicate;
-import net.minecraft.advancements.criterion.TagPredicate;
+import net.minecraft.advancements.predicates.DamageSourcePredicate;
+import net.minecraft.advancements.predicates.TagPredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -32,7 +32,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class PooSMPRegistriesProvider extends FabricDynamicRegistryProvider {
-    protected PooSMPRegistriesProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    protected PooSMPRegistriesProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(dataOutput, registriesFuture);
     }
 
@@ -42,11 +42,18 @@ public class PooSMPRegistriesProvider extends FabricDynamicRegistryProvider {
         entries.addAll(registries.lookupOrThrow(Registries.ENCHANTMENT));
         entries.addAll(registries.lookupOrThrow(PooRegistries.Keys.SHOP_CATEGORY));
         entries.addAll(registries.lookupOrThrow(PooRegistries.Keys.MARRIAGE));
+        entries.addAll(registries.lookupOrThrow(Registries.MATERIAL_RULE));
+        entries.addAll(registries.lookupOrThrow(Registries.CARVER));
+        entries.addAll(registries.lookupOrThrow(Registries.DENSITY_FUNCTION));
+        entries.addAll(registries.lookupOrThrow(Registries.MATERIAL_CONDITION));
+        entries.addAll(registries.lookupOrThrow(Registries.NOISE_SETTINGS));
+        entries.addAll(registries.lookupOrThrow(Registries.BIOME));
     }
 
     public static void enchantmentBootstrap(BootstrapContext<Enchantment> context) {
         HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
+        HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
         registerCustomNameEnchantment(context, PooEnchantments.MELEE_PROTECTION,
                 Component.literal("Melee Protection").withColor(0xFF6600),
                 Enchantment.enchantment(
@@ -66,8 +73,8 @@ public class PooSMPRegistriesProvider extends FabricDynamicRegistryProvider {
                                 new AddValue(LevelBasedValue.perLevel(2.0F)),
                                 DamageSourceCondition.hasDamageSource(
                                         DamageSourcePredicate.Builder.damageType()
-                                                .tag(TagPredicate.is(PooDamageTypes.Tags.IS_MELEE))
-                                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                                .tag(TagPredicate.is(damageTypes.getOrThrow(PooDamageTypes.Tags.IS_MELEE)))
+                                                .tag(TagPredicate.isNot(damageTypes.getOrThrow(DamageTypeTags.BYPASSES_INVULNERABILITY)))
                                 )
                         )
         );

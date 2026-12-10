@@ -29,6 +29,6 @@ public sealed interface PooRegistries {
         DynamicRegistries.registerSynced(Keys.MARRIAGE, Marriage.DIRECT_CODEC, DynamicRegistries.SyncOption.SKIP_WHEN_EMPTY);
     }
 
-    Registry<Annoyance> ANNOYANCE = FabricRegistryBuilder.createSimple(Keys.ANNOYANCE).buildAndRegister();
-    Registry<UpgradeType<?>> UPGRADE_TYPE = FabricRegistryBuilder.createSimple(Keys.UPGRADE_TYPE).buildAndRegister();
+    Registry<Annoyance> ANNOYANCE = FabricRegistryBuilder.create(Keys.ANNOYANCE).buildAndRegister();
+    Registry<UpgradeType<?>> UPGRADE_TYPE = FabricRegistryBuilder.create(Keys.UPGRADE_TYPE).buildAndRegister();
 }

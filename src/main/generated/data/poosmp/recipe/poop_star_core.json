@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "minecraft:popped_chorus_fruit",
     "3": "poosmp:raw_red_poo",
@@ -12,7 +11,9 @@
     "4#4"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "poosmp:poop_star_core"
   }
 }

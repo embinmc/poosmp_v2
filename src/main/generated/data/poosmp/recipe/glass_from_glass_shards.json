@@ -10,7 +10,9 @@
     "###"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "minecraft:glass"
   }
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:poop_block"
+        "recipes": "poosmp:poop_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

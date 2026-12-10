@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:red_poo_chestplate_smithing"
+        "recipes": "poosmp:red_poo_chestplate_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

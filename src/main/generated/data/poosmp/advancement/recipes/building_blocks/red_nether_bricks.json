@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:red_nether_bricks"
+        "recipes": "poosmp:red_nether_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -59,7 +59,7 @@ public interface PooBlocks {
     Block RED_NETHER_BRICK_FENCE = registerFence(PooBlockKeys.RED_NETHER_BRICK_FENCE, Blocks.RED_NETHER_BRICKS);
     Block ANNOYANCE_SUS = registerAnnoyance(PooBlockKeys.ANNOYANCE_SUS, Annoyances.SUS, MapColor.COLOR_RED);
     Block DDE_BLOCK = register(PooBlockKeys.DDE_BLOCK, properties().mapColor(DyeColor.MAGENTA).strength(1f));
-    Block PENIS_BLOCK = register(PooBlockKeys.PENIS_BLOCK, GrassBlock::new, copy(Blocks.GRASS_BLOCK));
+    Block PENIS_BLOCK = register(PooBlockKeys.PENIS_BLOCK, GrassBlock::new, copy(Blocks.GRASS_BLOCK).noLootTable());
     Block BANKERS_TABLE = register(PooBlockKeys.BANKERS_TABLE, copy(Blocks.FLETCHING_TABLE).mapColor(DyeColor.BROWN));
     Block RED_POO_BLOCK = register(PooBlockKeys.RED_POO_BLOCK, properties()
             .requiresCorrectToolForDrops().mapColor(DyeColor.RED)
@@ -74,13 +74,13 @@ public interface PooBlocks {
             properties -> new BonemealableFeaturePlacerBlock(PooFeatures.DIM_MOSS_PATCH_BONEMEAL, properties),
             properties()
                     .mapColor(MapColor.COLOR_GRAY)
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
                     .sound(SoundType.MOSS)
                     .strength(0.1f)
     );
     Block DIM_MOSS_CARPET = register(PooBlockKeys.DIM_MOSS_CARPET, CarpetBlock::new, properties()
             .mapColor(MapColor.COLOR_GRAY).strength(0.1f)
-            .sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.DESTROY)
+            .sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.POPPED)
     );
     Block DEHEED_ANNOYANCE = registerAnnoyance(PooBlockKeys.ANNOYANCE_DEHEED, Annoyances.DEHEED, MapColor.TERRACOTTA_WHITE, Annoyances::onSoundDeheed);
 

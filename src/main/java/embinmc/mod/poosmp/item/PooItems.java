@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Unit;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -29,6 +30,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.dimension.LevelStem;
 
 import java.util.List;
 import java.util.Optional;
@@ -75,12 +77,12 @@ public interface PooItems {
             quickComponent(PooComponents.SERVER_SAYS_WHAT).rarity(Rarity.UNCOMMON).fireResistant().stacksTo(1)
     );
     Item BIOME_STICK = stick(PooItemKeys.BIOME_STICK, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()
-            .component(PooComponents.BIOME_TRANSFORMER, new BiomeStickComponent((byte) 8, (byte) 8, new EitherHolder<>(Biomes.PLAINS)))
+        .delayedComponent(PooComponents.BIOME_TRANSFORMER, context -> new BiomeStickComponent((byte) 8, (byte) 8, context.getOrThrow(Biomes.PLAINS)))
     );
     Item BOOM_STICK = stick(PooItemKeys.BOOM_STICK,
             quickComponent(PooComponents.BOOM_STICK).rarity(Rarity.RARE).fireResistant()
     );
-    Item ZOMBIE_STICK = mobStick(PooItemKeys.ZOMBIE_STICK, EntityType.ZOMBIE, Rarity.RARE, MobSummonerComponent.NAMES_DEFAULT, false);
+    Item ZOMBIE_STICK = mobStick(PooItemKeys.ZOMBIE_STICK, EntityTypes.ZOMBIE, Rarity.RARE, MobSummonerComponent.NAMES_DEFAULT, false);
     Item DIAMOND_SHARD = register(PooItemKeys.DIAMOND_SHARD);
     Item WEDDING_RING = register(PooItemKeys.WEDDING_RING, new Item.Properties()
             .component(PooComponents.WEDDING_RING, new WeddingRing(
@@ -128,7 +130,7 @@ public interface PooItems {
     Item DISC_ENDLESSLY = requestedDisc(PooItemKeys.DISC_ENDLESSLY, PooSongs.ENDLESSLY, "Embin", false);
     Item DISC_ENDLESSLY_STEREO = requestedDisc(PooItemKeys.DISC_ENDLESSLY_STEREO, PooSongs.ENDLESSLY_STEREO, "Embin", true);
     Item ZAP_STICK = snitchStick(PooItemKeys.ZAP_STICK, quickComponent(PooComponents.LIGHTNING_SUMMONER).rarity(Rarity.UNCOMMON));
-    Item VILLAGER_STICK = mobStick(PooItemKeys.VILLAGER_STICK, EntityType.VILLAGER, Rarity.EPIC, MobSummonerComponent.NAMES_VILLAGER, true);
+    Item VILLAGER_STICK = mobStick(PooItemKeys.VILLAGER_STICK, EntityTypes.VILLAGER, Rarity.EPIC, MobSummonerComponent.NAMES_VILLAGER, true);
     Item ONE_DOLLAR_BILL = dollar(PooItemKeys.ONE_DOLLAR_BILL, 1D, Rarity.COMMON);
     @Deprecated Item BACON_BUCKET = register(PooItemKeys.BACON_BUCKET);
     Item TWO_DOLLAR_BILL = dollar(PooItemKeys.TWO_DOLLAR_BILL, 2D, Rarity.COMMON);
@@ -137,7 +139,7 @@ public interface PooItems {
     Item TWENTY_FIVE_DOLLAR_BILL = dollar(PooItemKeys.TWENTY_FIVE_DOLLAR_BILL, 25D, Rarity.UNCOMMON);
     Item FIFTY_DOLLAR_BILL = dollar(PooItemKeys.FIFTY_DOLLAR_BILL, 50D, Rarity.RARE);
     Item HUNDRED_DOLLAR_BILL = dollar(PooItemKeys.HUNDRED_DOLLAR_BILL, 100D, Rarity.RARE);
-    Item COW_STICK = mobStick(PooItemKeys.COW_STICK, EntityType.COW, Rarity.COMMON, MobSummonerComponent.NAMES_COW, false);
+    Item COW_STICK = mobStick(PooItemKeys.COW_STICK, EntityTypes.COW, Rarity.COMMON, MobSummonerComponent.NAMES_COW, false);
     Item DISC_STORY_OF_UNDERTALE = requestedDisc(PooItemKeys.DISC_STORY_OF_UNDERTALE, PooSongs.SOU, "Cubey", false);
     Item RAW_RED_POO = register(PooItemKeys.RAW_RED_POO, quickRarity(Rarity.UNCOMMON));
     Item RED_POO_INGOT = register(PooItemKeys.RED_POO_INGOT, quickRarity(Rarity.UNCOMMON));
@@ -172,7 +174,7 @@ public interface PooItems {
     Item JUMPSCARE_STICK = register(PooItemKeys.JUMPSCARE_STICK, quickComponent(PooComponents.JUMPSCARE_STICK).useCooldown(1f));
     Item FUN_STICK = register(PooItemKeys.FUN_STICK, quickComponent(PooComponents.FUN_STICK).useCooldown(1f));
     Item DIMWORLD_STICK = warpStick(PooItemKeys.DIMWORLD_STICK, PooSMPMod.DIMWORLD);
-    Item FROG_STICK = mobStick(PooItemKeys.FROG_STICK, EntityType.FROG, Rarity.UNCOMMON, MobSummonerComponent.NAMES_DEFAULT, true);
+    Item FROG_STICK = mobStick(PooItemKeys.FROG_STICK, EntityTypes.FROG, Rarity.UNCOMMON, MobSummonerComponent.NAMES_DEFAULT, true);
     Item WIND_STICK = register(PooItemKeys.WIND_STICK, quickComponent(PooComponents.WIND_SHOOTER).rarity(Rarity.RARE));
     Item ITEM_FORCING_BACKPACK_UPGRADE = register(PooItemKeys.ITEM_FORCING_BACKPACK_UPGRADE, new Item.Properties()
         .component(DataComponents.LORE, new ItemLore(List.of(
@@ -225,13 +227,12 @@ public interface PooItems {
 
     private static Item warpStick(ResourceKey<Item> key, ResourceKey<Level> dimension) {
         MobEffectInstance effect = new MobEffectInstance(DimensionWarperComponent.DEFAULT_EFFECT);
-        DimensionWarperComponent warper = new DimensionWarperComponent(new EitherHolder<>(dimension), Optional.of(effect));
         return register(
-                key, Item::new,
-                new Item.Properties()
-                        .rarity(Rarity.EPIC)
-                        .component(PooComponents.DIMENSION_WARPER, warper),
-                BuiltInRegistries.ITEM.getKey(Items.STICK)
+            key, Item::new,
+            new Item.Properties()
+                .rarity(Rarity.EPIC)
+                .component(PooComponents.DIMENSION_WARPER, new DimensionWarperComponent(dimension, Optional.of(effect))),
+            BuiltInRegistries.ITEM.getKey(Items.STICK)
         );
     }
 
@@ -280,15 +281,15 @@ public interface PooItems {
     }
 
     private static Item axe(ResourceKey<Item> key, ToolMaterial material, Rarity rarity, float attackDamageBaseline, float attackSpeedBaseline) {
-        return register(key, p -> new AxeItem(material, attackDamageBaseline, attackSpeedBaseline, p), quickRarity(rarity));
+        return register(key, quickRarity(rarity).axe(material, attackDamageBaseline, attackSpeedBaseline));
     }
 
     private static Item shovel(ResourceKey<Item> key, ToolMaterial material, Rarity rarity) {
-        return register(key, p -> new ShovelItem(material, 1.5f, -3.0f, p), quickRarity(rarity));
+        return register(key, quickRarity(rarity).shovel(material, 1.5f, -3.0f));
     }
 
     private static Item hoe(ResourceKey<Item> key, ToolMaterial material, Rarity rarity) {
-        return register(key, p -> new HoeItem(material, 0f, -3.0f, p), quickRarity(rarity));
+        return register(key, quickRarity(rarity).hoe(material, 0f, -3.0f));
     }
 
     private static Item helmet(ResourceKey<Item> key, ArmorMaterial material, Rarity rarity) {

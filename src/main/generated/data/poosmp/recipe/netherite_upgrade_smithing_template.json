@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "minecraft:netherrack",
     "2": "minecraft:diamond",
@@ -12,7 +11,9 @@
     "###"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "poosmp:from_creative": false
+    },
     "id": "minecraft:netherite_upgrade_smithing_template"
   }
 }

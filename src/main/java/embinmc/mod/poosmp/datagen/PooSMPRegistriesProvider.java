@@ -42,6 +42,7 @@ public class PooSMPRegistriesProvider extends FabricDynamicRegistryProvider {
         entries.addAll(registries.lookupOrThrow(Registries.ENCHANTMENT));
         entries.addAll(registries.lookupOrThrow(PooRegistries.Keys.SHOP_CATEGORY));
         entries.addAll(registries.lookupOrThrow(PooRegistries.Keys.MARRIAGE));
+        entries.addAll(registries.lookupOrThrow(PooRegistries.Keys.UPGRADE));
         entries.addAll(registries.lookupOrThrow(Registries.MATERIAL_RULE));
         entries.addAll(registries.lookupOrThrow(Registries.CARVER));
         entries.addAll(registries.lookupOrThrow(Registries.DENSITY_FUNCTION));

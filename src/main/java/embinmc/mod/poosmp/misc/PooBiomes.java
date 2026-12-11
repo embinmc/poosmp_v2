@@ -347,7 +347,7 @@ public interface PooBiomes {
                                 BiomeSpecialEffects.GrassColorModifier.NONE
                         ))
                         .setAttribute(EnvironmentAttributes.CLOUD_HEIGHT, 450f)
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x050533))
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x9b3326))
                         .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x6b241b))
                         .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 12f)
                         .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 256f)

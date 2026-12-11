@@ -175,11 +175,11 @@ public class PooSavedData extends SavedData {
     }
 
     public static PooSavedData get(ServerPlayer serverPlayer) {
-        return serverPlayer.level().getServer().overworld().getDataStorage().computeIfAbsent(PooSavedData.TYPE);
+        return serverPlayer.level().getServer().getDataStorage().computeIfAbsent(PooSavedData.TYPE);
     }
 
     public static PooSavedData get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(PooSavedData.TYPE);
+        return server.getDataStorage().computeIfAbsent(PooSavedData.TYPE);
     }
 
     public static final class Client {

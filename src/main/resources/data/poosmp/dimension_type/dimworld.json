@@ -39,7 +39,7 @@
     "minecraft:gameplay/monsters_burn": false
   },
   "timelines": "#poosmp:in_dimworld",
-  "default_clock": "minecraft:overworld",
+  "default_clock": "minecraft:the_end",
   "cardinal_light": "default",
   "skybox": "end"
 }

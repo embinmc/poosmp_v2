@@ -35,7 +35,6 @@
     "minecraft:gameplay/monsters_burn": false
   },
   "timelines": "#poosmp:in_hyrule",
-  "default_clock": "minecraft:overworld",
   "cardinal_light": "default",
   "skybox": "overworld"
 }

@@ -10,7 +10,9 @@ import embinmc.mod.poosmp.economy.ShopCategories;
 import embinmc.mod.poosmp.misc.PooBiomes;
 import embinmc.mod.poosmp.misc.PooPaintings;
 import embinmc.mod.poosmp.misc.PooRegistries;
+import embinmc.mod.poosmp.misc.PooTrackers;
 import embinmc.mod.poosmp.upgrade.Upgrades;
+import embinmc.mod.strangeitems.StrangeRegistryKeys;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.RegistrySetBuilder;
@@ -55,5 +57,6 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 		registryBuilder.add(Registries.CARVER, PooCarvers::bootstrap);
 		registryBuilder.add(Registries.DENSITY_FUNCTION, PooDensityFunctions::bootstrap);
 		registryBuilder.add(Registries.NOISE_SETTINGS, PooNoiseGenSettings::bootstrap);
+		registryBuilder.add(StrangeRegistryKeys.TRACKER_NEW, PooTrackers::bootstrap);
 	}
 }

@@ -1,0 +1,11 @@
+{
+  "type": "strangeitems:id_map",
+  "description": {
+    "translate": "tracker.poosmp.use_biome_stick"
+  },
+  "items_to_track": "#poosmp:trackers/biome_stick",
+  "map_save_id": "poosmp:use_biome_stick_map",
+  "save_id": "poosmp:use_biome_stick",
+  "translation_prefix": "biome",
+  "trigger": "poosmp:use_biome_stick"
+}

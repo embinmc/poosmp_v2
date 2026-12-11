@@ -4,6 +4,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import embinmc.mod.poosmp.misc.PooTriggers;
 import embinmc.mod.poosmp.misc.PooUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -15,6 +16,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.commands.FillBiomeCommand;
 import net.minecraft.server.level.ServerLevel;
@@ -92,6 +94,7 @@ public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter
         }
         if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
             Holder<Biome> biome = biomeStick.selectedBiome();
+            Identifier biomeId = biome.unwrapKey().orElseThrow().identifier();
             int d = biomeStick.horizontalDiameter();
             int dv = biomeStick.verticalDiameter();
             int minY = serverLevel.getMinY() + dv;
@@ -99,6 +102,7 @@ public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter
             int posY = Math.clamp(serverPlayer.getBlockY(), minY, maxY);
             BlockPos corner1 = new BlockPos(serverPlayer.getBlockX() - d, posY - dv, serverPlayer.getBlockZ() - d);
             BlockPos corner2 = new BlockPos(serverPlayer.getBlockX() + d, posY + dv, serverPlayer.getBlockZ() + d);
+            PooTriggers.USE_BIOME_STICK.appendWithData(serverLevel.registryAccess(), stackInHand, 1, biomeId);
             Either<Integer, CommandSyntaxException> result = FillBiomeCommand.fill(serverLevel, corner1, corner2, biome, holder -> true, text -> {
                 Component component = text.get();
                 serverPlayer.sendSystemMessage(component, true);
@@ -107,6 +111,9 @@ public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter
             if (result.right().isPresent()) {
                 serverPlayer.sendOverlayMessage(Component.literal(result.right().orElseThrow().getMessage()).withStyle(ChatFormatting.RED));
                 serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ANVIL_DESTROY, SoundSource.PLAYERS, 0.25f, 0.9f);
+            }
+            if (result.left().isPresent()) {
+                PooTriggers.BIOME_FILLED.appendWithData(serverLevel.registryAccess(), stackInHand, result.left().orElseThrow(), biomeId);
             }
         }
         player.getCooldowns().addCooldown(stackInHand, 5);

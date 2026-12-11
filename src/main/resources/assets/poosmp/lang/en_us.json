@@ -158,5 +158,7 @@
   "jukebox_song.poosmp.endlessly_stereo": "Muse - Endlessly (Stereo)",
   "jukebox_song.poosmp.story_of_undertale": "LHUGUENY - Story of Undertale",
   "jukebox_song.poosmp.the_skibidi_penguinmod_song": "ddededodediamante - The Skibidi PenguinMod Song",
-  "jukebox_song.poosmp.hurt_sm64_soundfont": "wrathagar - Hurt (Super Mario 64 Soundfont)"
+  "jukebox_song.poosmp.hurt_sm64_soundfont": "wrathagar - Hurt (Super Mario 64 Soundfont)",
+  "tracker.poosmp.use_biome_stick": "Times Transformed Biome",
+  "tracker.poosmp.fill_biome_with_stick": "Area Filled with Biome"
 }

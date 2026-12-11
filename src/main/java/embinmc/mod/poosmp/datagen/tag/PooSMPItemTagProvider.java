@@ -2,6 +2,7 @@ package embinmc.mod.poosmp.datagen.tag;
 
 import embinmc.mod.poosmp.item.PooItemKeys;
 import embinmc.mod.poosmp.item.PooItemTags;
+import embinmc.mod.strangeitems.tracker.TrackerItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockItemTags;
@@ -273,6 +274,12 @@ public class PooSMPItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
             .add(ItemIds.DIAMOND_BOOTS)
             .add(ItemIds.NETHERITE_BOOTS)
             .add(PooItemKeys.RED_POO_BOOTS)
+        ;
+        this.builder(PooItemTags.TRACKERS_BIOME_STICK)
+            .add(PooItemKeys.BIOME_STICK)
+        ;
+        this.builder(TrackerItemTags.TRACKER_BLOCKS_MINED)
+            .forceAddTag(PooItemTags.TRACKERS_BIOME_STICK)
         ;
         this.builder(PooItemTags.POOP_STAR_REPAIR_ITEMS).add(PooItemKeys.POOP_STAR);
     }

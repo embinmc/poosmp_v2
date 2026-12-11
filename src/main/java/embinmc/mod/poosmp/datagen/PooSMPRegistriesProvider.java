@@ -4,6 +4,7 @@ import embinmc.mod.poosmp.item.PooEnchantments;
 import embinmc.mod.poosmp.misc.Marriage;
 import embinmc.mod.poosmp.misc.PooDamageTypes;
 import embinmc.mod.poosmp.misc.PooRegistries;
+import embinmc.mod.strangeitems.StrangeRegistryKeys;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.advancements.predicates.DamageSourcePredicate;
@@ -49,6 +50,7 @@ public class PooSMPRegistriesProvider extends FabricDynamicRegistryProvider {
         entries.addAll(registries.lookupOrThrow(Registries.MATERIAL_CONDITION));
         entries.addAll(registries.lookupOrThrow(Registries.NOISE_SETTINGS));
         entries.addAll(registries.lookupOrThrow(Registries.BIOME));
+        entries.addAll(registries.lookupOrThrow(StrangeRegistryKeys.TRACKER_NEW));
     }
 
     public static void enchantmentBootstrap(BootstrapContext<Enchantment> context) {

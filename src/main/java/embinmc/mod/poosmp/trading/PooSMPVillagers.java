@@ -22,7 +22,7 @@ public class PooSMPVillagers {
         Int2ObjectMap.entry(4, PooTradeSets.BANKER_LEVEL_4),
         Int2ObjectMap.entry(5, PooTradeSets.BANKER_LEVEL_5)
     ));
-    public static final VillagerProfession BOOK_MASTER = register(BOOK_MASTER_KEY, PooSMPPoi.BANKER_KEY, SoundEvents.VILLAGER_WORK_LIBRARIAN, Int2ObjectMap.ofEntries(
+    public static final VillagerProfession BOOK_MASTER = register(BOOK_MASTER_KEY, PooSMPPoi.BOOK_MASTER_KEY, SoundEvents.VILLAGER_WORK_LIBRARIAN, Int2ObjectMap.ofEntries(
         Int2ObjectMap.entry(1, PooTradeSets.BOOK_MASTER_LEVEL_1),
         Int2ObjectMap.entry(2, PooTradeSets.BOOK_MASTER_LEVEL_2),
         Int2ObjectMap.entry(3, PooTradeSets.BOOK_MASTER_LEVEL_3),

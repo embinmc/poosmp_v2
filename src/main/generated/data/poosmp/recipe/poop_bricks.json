@@ -9,7 +9,9 @@
     "##"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "!poosmp:from_creative": {}
+    },
     "id": "poosmp:poop_bricks"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "minecraft:y",
+  "max_exclusive": 0.0,
+  "min_inclusive": -128.0,
+  "when_in_range": -1.0,
+  "when_out_of_range": {
+    "type": "minecraft:range_choice",
+    "input": "minecraft:y",
+    "max_exclusive": 512.0,
+    "min_inclusive": 380.0,
+    "when_in_range": 1.0,
+    "when_out_of_range": 0.0
+  }
+}

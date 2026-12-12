@@ -1,0 +1,15 @@
+{
+  "gives": {
+    "components": {
+      "minecraft:ominous_bottle_amplifier": 4
+    },
+    "id": "minecraft:ominous_bottle"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 8,
+    "id": "poosmp:one_dollar_bill"
+  },
+  "xp": 25
+}

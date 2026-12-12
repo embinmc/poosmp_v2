@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:im_gonna_kill_myself"
+        "recipes": "poosmp:im_gonna_kill_myself"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

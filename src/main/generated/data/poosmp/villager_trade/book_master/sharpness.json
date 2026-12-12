@@ -1,0 +1,36 @@
+{
+  "given_item_modifier": [
+    {
+      "type": "minecraft:set_enchantments",
+      "enchantments": {
+        "minecraft:sharpness": 5
+      }
+    },
+    {
+      "type": "minecraft:filtered",
+      "item_filter": {
+        "items": "minecraft:enchanted_book",
+        "predicates": {
+          "minecraft:stored_enchantments": [
+            {
+              "levels": 5
+            }
+          ]
+        }
+      },
+      "on_fail": {
+        "type": "minecraft:discard"
+      }
+    }
+  ],
+  "gives": {
+    "id": "minecraft:enchanted_book"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 2,
+    "id": "poosmp:hundred_dollar_bill"
+  },
+  "xp": 25
+}

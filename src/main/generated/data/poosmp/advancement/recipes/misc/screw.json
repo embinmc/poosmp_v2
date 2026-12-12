@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:screw"
+        "recipes": "poosmp:screw"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

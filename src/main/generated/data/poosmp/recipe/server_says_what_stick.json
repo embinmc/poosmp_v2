@@ -12,7 +12,9 @@
     "4#4"
   ],
   "result": {
-    "count": 1,
+    "components": {
+      "!poosmp:from_creative": {}
+    },
     "id": "poosmp:server_says_what_stick"
   }
 }

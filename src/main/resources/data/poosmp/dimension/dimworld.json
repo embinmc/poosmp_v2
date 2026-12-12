@@ -2,7 +2,7 @@
   "type": "poosmp:dimworld",
   "generator": {
     "type": "minecraft:noise",
-    "settings": "poosmp:modified_overworld",
+    "settings": "poosmp:dimworld",
     "biome_source": {
       "type": "minecraft:multi_noise",
       "biomes": [

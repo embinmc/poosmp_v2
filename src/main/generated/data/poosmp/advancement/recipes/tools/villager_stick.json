@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:villager_stick"
+        "recipes": "poosmp:villager_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

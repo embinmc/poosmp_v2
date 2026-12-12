@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "minecraft:phantom_membrane"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 4,
+    "id": "poosmp:one_dollar_bill"
+  },
+  "xp": 25
+}

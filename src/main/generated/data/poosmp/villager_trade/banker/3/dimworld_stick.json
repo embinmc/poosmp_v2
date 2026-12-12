@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "poosmp:dimworld_stick"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 4,
+    "id": "poosmp:five_dollar_bill"
+  },
+  "xp": 25
+}

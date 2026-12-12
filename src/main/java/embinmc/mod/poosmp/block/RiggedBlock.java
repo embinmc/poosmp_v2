@@ -25,8 +25,8 @@ public class RiggedBlock extends Block implements ImpersonatingBlock {
         world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         if (player.isShiftKeyDown()) return super.playerWillDestroy(world, pos, state, player);
 
-        this.spawnDestroyParticles(world, player, pos, state);
-        Vec3 vec3d = pos.getCenter();
+        this.spawnDestroyParticles(world, pos, state);
+        Vec3 vec3d = Vec3.atBottomCenterOf(pos);
         DamageSource dmgSrc = world.damageSources().badRespawnPointExplosion(vec3d);
         world.explode(null, dmgSrc, null, vec3d, 4.0F, true, Level.ExplosionInteraction.BLOCK);
         return state;
@@ -35,7 +35,7 @@ public class RiggedBlock extends Block implements ImpersonatingBlock {
     @Override
     protected void onProjectileHit(Level world, @NonNull BlockState state, BlockHitResult hit, Projectile projectile) {
         world.destroyBlock(hit.getBlockPos(), false, projectile.getOwner());
-        Vec3 vec3d = hit.getBlockPos().getCenter();
+        Vec3 vec3d = Vec3.atBottomCenterOf(hit.getBlockPos());
         DamageSource dmgSrc = world.damageSources().badRespawnPointExplosion(vec3d);
         world.explode(projectile, dmgSrc, null, vec3d, 4.0F, true, Level.ExplosionInteraction.BLOCK);
     }

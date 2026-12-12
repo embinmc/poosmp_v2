@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:warp_stick"
+        "recipes": "poosmp:warp_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

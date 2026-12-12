@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:biome_stick"
+        "recipes": "poosmp:biome_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,9 +13,8 @@
   ],
   "result": {
     "components": {
-      "poosmp:from_creative": false
+      "!poosmp:from_creative": {}
     },
-    "count": 1,
     "id": "poosmp:lightning_stick"
   }
 }

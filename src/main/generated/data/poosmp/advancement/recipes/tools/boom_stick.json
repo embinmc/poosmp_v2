@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:boom_stick"
+        "recipes": "poosmp:boom_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

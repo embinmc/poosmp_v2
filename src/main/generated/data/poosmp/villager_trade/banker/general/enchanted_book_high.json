@@ -1,0 +1,34 @@
+{
+  "given_item_modifier": [
+    {
+      "type": "minecraft:enchant_randomly",
+      "include_additional_cost_component": true,
+      "only_compatible": false,
+      "options": "#poosmp:banker_tradeable/high"
+    },
+    {
+      "type": "minecraft:filtered",
+      "item_filter": {
+        "items": "minecraft:enchanted_book",
+        "predicates": {
+          "minecraft:stored_enchantments": [
+            {}
+          ]
+        }
+      },
+      "on_fail": {
+        "type": "minecraft:discard"
+      }
+    }
+  ],
+  "gives": {
+    "id": "minecraft:enchanted_book"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 4,
+    "id": "poosmp:hundred_dollar_bill"
+  },
+  "xp": 25
+}

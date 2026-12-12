@@ -13,6 +13,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -35,6 +36,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.dimension.DimensionType;
+import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -110,17 +113,11 @@ public class ItemUseComponents {
         double posX = player.getX();
         double posZ = player.getZ();
         DimensionWarperComponent component = Objects.requireNonNull(itemStack.get(PooComponents.DIMENSION_WARPER));
-        Optional<Holder<Level>> optionalDim = component.dimension().unwrap(level.registryAccess());
-        if (optionalDim.isEmpty()) {
-            serverPlayer.sendSystemMessage(Component.literal("Dimension not found").withStyle(ChatFormatting.RED));
-            return InteractionResult.FAIL;
-        }
-        Holder<Level> dim = optionalDim.orElseThrow();
-        ResourceKey<Level> dimKey = dim.unwrapKey().orElseThrow();
-        ServerLevel targetLevel = currentLevel.getServer().getLevel(dimKey);
+        ResourceKey<Level> dim = component.dimension();
+        ServerLevel targetLevel = currentLevel.getServer().getLevel(dim);
         if (targetLevel == null)
             throw new IllegalStateException("ServerLevel for dimension is null but holder for it is present");
-        ServerLevel destination = currentLevel.dimension().equals(dimKey) ? currentLevel.getServer().overworld() : targetLevel;
+        ServerLevel destination = currentLevel.dimension().equals(dim) ? currentLevel.getServer().overworld() : targetLevel;
         LevelChunk chunk = destination.getChunk(SectionPos.blockToSectionCoord(posX), SectionPos.blockToSectionCoord(posZ));
         destination.startTickingChunk(chunk);
         int h = destination.getHeight(Heightmap.Types.WORLD_SURFACE, serverPlayer.getBlockX(), serverPlayer.getBlockZ());
@@ -172,7 +169,7 @@ public class ItemUseComponents {
             world.playSound(null, player_x, player_y + 5, player_z, SoundEvents.HORSE_DEATH, SoundSource.PLAYERS);
             if (world instanceof ServerLevel serverLevel) {
                 if (serverLevel.getGameRules().get(PooSMPGameRules.OUTLAW_EXPLOSIVE_GADGETS)) {
-                    user.displayClientMessage(PooUtil.OUTLAWED_EXPLOSIVE_TEXT, true);
+                    user.sendOverlayMessage(PooUtil.OUTLAWED_EXPLOSIVE_TEXT);
                 } else {
                     serverLevel.explode(null, player_x, player_y, player_z, 5.0F, Level.ExplosionInteraction.NONE);
                 }
@@ -190,7 +187,7 @@ public class ItemUseComponents {
         user.getCooldowns().addCooldown(itemStack, 20);
         if (world instanceof ServerLevel serverLevel) {
             if (serverLevel.getGameRules().get(PooSMPGameRules.OUTLAW_EXPLOSIVE_GADGETS)) {
-                user.displayClientMessage(PooUtil.OUTLAWED_EXPLOSIVE_TEXT, true);
+                user.sendOverlayMessage(PooUtil.OUTLAWED_EXPLOSIVE_TEXT);
                 return InteractionResult.FAIL;
             }
             double player_x = user.getX();
@@ -202,9 +199,9 @@ public class ItemUseComponents {
             } else {
                 player_y = user.getY() - 1;
             }
-            user.setInvulnerable(true);
+            user.setInvulnerableTime(3);
             world.explode(null, player_x, player_y, player_z, 3.5F, Level.ExplosionInteraction.NONE);
-            user.setInvulnerable(false);
+            //user.setPermanentlyInvulnerable(false);
         }
         return InteractionResult.SUCCESS;
     }
@@ -215,7 +212,7 @@ public class ItemUseComponents {
         if (world instanceof ServerLevel serverLevel) {
             float explosionPower = MAGIC_DEVICE_EXPLOSION_POWER;
             if (serverLevel.getGameRules().get(PooSMPGameRules.OUTLAW_EXPLOSIVE_GADGETS)) {
-                user.displayClientMessage(PooUtil.OUTLAWED_EXPLOSIVE_TEXT, true);
+                user.sendOverlayMessage(PooUtil.OUTLAWED_EXPLOSIVE_TEXT);
                 return InteractionResult.FAIL;
             }
             HitResult hitResult = user.pick(20.0D, 0.0F, false);
@@ -230,7 +227,7 @@ public class ItemUseComponents {
                 if (victim != null) {
                     world.explode(null, damageSources.explosion(null, null), eb, victim.getEyePosition(), explosionPower, false, Level.ExplosionInteraction.TRIGGER);
                 } else {
-                    user.displayClientMessage(Component.literal("No player with such name exists!").withStyle(ChatFormatting.YELLOW), true);
+                    user.sendOverlayMessage(Component.literal("No player with such name exists!").withStyle(ChatFormatting.YELLOW));
                 }
             } else if (entityHitResult != null && entityHitResult.getEntity() != null) {
                 Vec3 pos = entityHitResult.getEntity().getEyePosition();

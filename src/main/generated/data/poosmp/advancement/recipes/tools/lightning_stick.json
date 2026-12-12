@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:lightning_stick"
+        "recipes": "poosmp:lightning_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:fake_grass_block"
+        "recipes": "poosmp:fake_grass_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

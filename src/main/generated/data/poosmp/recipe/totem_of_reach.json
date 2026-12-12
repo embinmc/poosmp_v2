@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "minecraft:diamond",
     "3": "minecraft:golden_apple",
@@ -13,9 +12,8 @@
   ],
   "result": {
     "components": {
-      "poosmp:from_creative": false
+      "!poosmp:from_creative": {}
     },
-    "count": 1,
     "id": "poosmp:totem_of_reach"
   }
 }

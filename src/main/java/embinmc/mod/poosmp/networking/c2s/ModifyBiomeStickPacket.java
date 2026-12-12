@@ -1,12 +1,8 @@
 package embinmc.mod.poosmp.networking.c2s;
 
 import embinmc.mod.poosmp.PooSMPMod;
-import embinmc.mod.poosmp.economy.ItemValue;
-import embinmc.mod.poosmp.economy.ShopCategory;
 import embinmc.mod.poosmp.item.component.BiomeStickComponent;
 import embinmc.mod.poosmp.item.component.PooComponents;
-import embinmc.mod.poosmp.misc.PooRegistries;
-import embinmc.mod.poosmp.misc.PooSavedData;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -16,9 +12,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.EitherHolder;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 import org.jspecify.annotations.NonNull;
@@ -73,7 +66,7 @@ public record ModifyBiomeStickPacket(int modType, int value) implements CustomPa
                     PooSMPMod.LOGGER.error("Player {} tried to modify their biome stick with unknown biome: {}", player.getPlainTextName(), packet.value());
                     return;
                 }
-                BiomeStickComponent newBiome = biomeStick.withBiome(new EitherHolder<>(optional.orElseThrow()));
+                BiomeStickComponent newBiome = biomeStick.withBiome(optional.orElseThrow());
                 heldStick.set(PooComponents.BIOME_TRANSFORMER, newBiome);
             }
             default -> {

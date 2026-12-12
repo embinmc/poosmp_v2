@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:disc_stonecutting/resistance_instrumental"
+        "recipes": "poosmp:disc_stonecutting/resistance_instrumental"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

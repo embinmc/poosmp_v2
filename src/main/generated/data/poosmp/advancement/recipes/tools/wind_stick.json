@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:wind_stick"
+        "recipes": "poosmp:wind_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

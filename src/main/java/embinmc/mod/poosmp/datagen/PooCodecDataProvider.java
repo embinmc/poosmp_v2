@@ -2,7 +2,7 @@ package embinmc.mod.poosmp.datagen;
 
 import com.mojang.serialization.Codec;
 import embinmc.mod.poosmp.upgrade.Upgrade;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
@@ -19,7 +19,7 @@ public abstract class PooCodecDataProvider<T> extends FabricCodecDataProvider<T>
     protected HolderLookup.Provider lookup;
     protected final ResourceKey<Registry<T>> registryKey;
 
-    protected PooCodecDataProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture, ResourceKey<Registry<T>> key, Codec<T> codec) {
+    protected PooCodecDataProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture, ResourceKey<Registry<T>> key, Codec<T> codec) {
         super(dataOutput, registriesFuture, PackOutput.Target.DATA_PACK, key.identifier().toShortString().replace(':', '/'), codec);
         this.registryKey = key;
     }

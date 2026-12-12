@@ -4,7 +4,7 @@
     {
       "type": "minecraft:max_health",
       "amount": 2.0,
-      "id": "poosmp:upgrade/health_increase",
+      "id": "poosmp:upgrade/health_increase/max_health",
       "operation": "add_value"
     }
   ],

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "poosmp:red_nether_brick",
     "3": "minecraft:diamond",
@@ -12,9 +11,8 @@
   ],
   "result": {
     "components": {
-      "poosmp:from_creative": false
+      "!poosmp:from_creative": {}
     },
-    "count": 1,
     "id": "poosmp:totem_of_health"
   }
 }

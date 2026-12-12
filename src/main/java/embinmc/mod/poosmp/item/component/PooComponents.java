@@ -52,7 +52,7 @@ public interface PooComponents {
         builder.networkSynchronized(ByteBufCodecs.BOOL);
     });
 
-    DataComponentType<DimensionWarperComponent> DIMENSION_WARPER = registerBasic("warp_dimension", DimensionWarperComponent.CODEC, DimensionWarperComponent.STREAM_CODEC);
+    DataComponentType<DimensionWarperComponent> DIMENSION_WARPER = registerBasic("warp_dimension", DimensionWarperComponent.CODEC);
     DataComponentType<Unit> JUMPSCARE_STICK = registerUnit("jumpscare_stick");
     DataComponentType<Unit> FUN_STICK = registerUnit("fun_stick");
     DataComponentType<Unit> FORCE_ALLOW_IN_BACKPACK = registerUnit("force_allow_in_backpack");

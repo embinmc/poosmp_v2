@@ -4,6 +4,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import embinmc.mod.poosmp.misc.PooTriggers;
 import embinmc.mod.poosmp.misc.PooUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -15,6 +16,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.commands.FillBiomeCommand;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +27,6 @@ import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.EitherHolder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -37,7 +38,7 @@ import net.minecraft.world.level.gamerules.GameRules;
 import java.util.Optional;
 import java.util.function.Consumer;
 
-public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter, EitherHolder<Biome> selectedBiome) implements TooltipProvider {
+public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter, Holder<Biome> selectedBiome) implements TooltipProvider {
     public static final Codec<BiomeStickComponent> CODEC = RecordCodecBuilder.create(bsc -> bsc.group(
             PooUtil.byteRange((byte) 1, (byte) 127).fieldOf("horizontal_diameter").forGetter(BiomeStickComponent::horizontalDiameter),
         PooUtil.byteRange((byte) 1, (byte) 127).fieldOf("vertical_diameter").forGetter(BiomeStickComponent::horizontalDiameter),
@@ -58,24 +59,15 @@ public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter
         return new BiomeStickComponent(this.horizontalDiameter(), diameter < 1 ? 1 : diameter, this.selectedBiome());
     }
 
-    public BiomeStickComponent withBiome(EitherHolder<Biome> biome) {
+    public BiomeStickComponent withBiome(Holder<Biome> biome) {
         return new BiomeStickComponent(this.horizontalDiameter(), this.verticalDiameter(), biome);
-    }
-
-    public BiomeStickComponent withBiome(ResourceKey<Biome> biome) {
-        return this.withBiome(new EitherHolder<>(biome));
     }
 
     @Override
     public void addToTooltip(Item.TooltipContext tooltipContext, Consumer<Component> consumer, TooltipFlag tooltipFlag, DataComponentGetter dataComponentGetter) {
         if (tooltipContext.registries() == null)
             return;
-        Optional<Holder<Biome>> optionalBiome = this.selectedBiome().unwrap(tooltipContext.registries());
-        if (optionalBiome.isEmpty()) {
-            consumer.accept(Component.literal("Invalid biome selected").withStyle(ChatFormatting.RED));
-            return;
-        }
-        Holder<Biome> biome = optionalBiome.orElseThrow();
+        Holder<Biome> biome = this.selectedBiome();
         if (biome.unwrapKey().isEmpty()) {
             consumer.accept(Component.literal("Invalid biome selected").withStyle(ChatFormatting.RED));
             return;
@@ -100,14 +92,9 @@ public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter
             }
             return InteractionResult.SUCCESS;
         }
-        Optional<Holder<Biome>> optionalBiome = biomeStick.selectedBiome().unwrap(level.registryAccess());
-        if (optionalBiome.isEmpty()) {
-            if (player instanceof ServerPlayer serverPlayer)
-                serverPlayer.sendSystemMessage(Component.literal("Invalid biome").withStyle(ChatFormatting.RED));
-            return InteractionResult.FAIL;
-        }
         if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
-            Holder<Biome> biome = optionalBiome.orElseThrow();
+            Holder<Biome> biome = biomeStick.selectedBiome();
+            Identifier biomeId = biome.unwrapKey().orElseThrow().identifier();
             int d = biomeStick.horizontalDiameter();
             int dv = biomeStick.verticalDiameter();
             int minY = serverLevel.getMinY() + dv;
@@ -115,18 +102,21 @@ public record BiomeStickComponent(byte horizontalDiameter, byte verticalDiameter
             int posY = Math.clamp(serverPlayer.getBlockY(), minY, maxY);
             BlockPos corner1 = new BlockPos(serverPlayer.getBlockX() - d, posY - dv, serverPlayer.getBlockZ() - d);
             BlockPos corner2 = new BlockPos(serverPlayer.getBlockX() + d, posY + dv, serverPlayer.getBlockZ() + d);
+            PooTriggers.USE_BIOME_STICK.appendWithData(serverLevel.registryAccess(), stackInHand, 1, biomeId);
             Either<Integer, CommandSyntaxException> result = FillBiomeCommand.fill(serverLevel, corner1, corner2, biome, holder -> true, text -> {
                 Component component = text.get();
                 serverPlayer.sendSystemMessage(component, true);
                 serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS);
             });
             if (result.right().isPresent()) {
-                serverPlayer.sendSystemMessage(Component.literal("An error occurred, likely gamerule " + GameRules.MAX_BLOCK_MODIFICATIONS.getIdentifier() + " being too low").withStyle(ChatFormatting.RED));
-                serverPlayer.sendSystemMessage(Component.literal("The error: " + result.right().orElseThrow().getMessage()).withStyle(ChatFormatting.RED));
-                serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ANVIL_DESTROY, SoundSource.PLAYERS);
+                serverPlayer.sendOverlayMessage(Component.literal(result.right().orElseThrow().getMessage()).withStyle(ChatFormatting.RED));
+                serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ANVIL_DESTROY, SoundSource.PLAYERS, 0.25f, 0.9f);
+            }
+            if (result.left().isPresent()) {
+                PooTriggers.BIOME_FILLED.appendWithData(serverLevel.registryAccess(), stackInHand, result.left().orElseThrow(), biomeId);
             }
         }
-        player.getCooldowns().addCooldown(stackInHand, 2);
+        player.getCooldowns().addCooldown(stackInHand, 5);
         player.awardStat(Stats.ITEM_USED.get(stackInHand.getItem()));
         return InteractionResult.SUCCESS;
     }

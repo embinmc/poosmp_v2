@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "minecraft:ender_pearl"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 8,
+    "id": "poosmp:one_dollar_bill"
+  },
+  "xp": 25
+}

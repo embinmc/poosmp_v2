@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "minecraft:eye_armor_trim_smithing_template"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 2,
+    "id": "poosmp:hundred_dollar_bill"
+  },
+  "xp": 25
+}

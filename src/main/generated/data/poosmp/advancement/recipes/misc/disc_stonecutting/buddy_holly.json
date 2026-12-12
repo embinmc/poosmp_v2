@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:disc_stonecutting/buddy_holly"
+        "recipes": "poosmp:disc_stonecutting/buddy_holly"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

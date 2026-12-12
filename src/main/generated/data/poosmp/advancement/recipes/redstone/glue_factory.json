@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:glue_factory"
+        "recipes": "poosmp:glue_factory"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

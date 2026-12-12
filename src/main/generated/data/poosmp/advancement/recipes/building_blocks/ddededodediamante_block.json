@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:ddededodediamante_block"
+        "recipes": "poosmp:ddededodediamante_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

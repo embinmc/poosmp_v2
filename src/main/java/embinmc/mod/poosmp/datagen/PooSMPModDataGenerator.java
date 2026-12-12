@@ -2,11 +2,19 @@ package embinmc.mod.poosmp.datagen;
 
 import embinmc.mod.poosmp.PooSMPMod;
 import embinmc.mod.poosmp.datagen.tag.*;
-import embinmc.mod.poosmp.datagen.worldgen.PooNoiseGenSettingsProvider;
+import embinmc.mod.poosmp.datagen.worldgen.PooCarvers;
+import embinmc.mod.poosmp.datagen.worldgen.PooDensityFunctions;
+import embinmc.mod.poosmp.datagen.worldgen.PooNoiseGenSettings;
+import embinmc.mod.poosmp.datagen.worldgen.PooSurfaceRules;
 import embinmc.mod.poosmp.economy.ShopCategories;
 import embinmc.mod.poosmp.misc.PooBiomes;
 import embinmc.mod.poosmp.misc.PooPaintings;
 import embinmc.mod.poosmp.misc.PooRegistries;
+import embinmc.mod.poosmp.misc.PooTrackers;
+import embinmc.mod.poosmp.trading.PooTradeSets;
+import embinmc.mod.poosmp.trading.PooTrades;
+import embinmc.mod.poosmp.upgrade.Upgrades;
+import embinmc.mod.strangeitems.StrangeRegistryKeys;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.RegistrySetBuilder;
@@ -27,15 +35,13 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(PooSMPPaintingTagProvider::new);
 		pack.addProvider(PooSMPPoiTagProvider::new);
 		pack.addProvider(PooSMPBiomeTagProvider::new);
+		pack.addProvider(PooSMPTradeTagProvider::new);
 
 		pack.addProvider(PooSMPRegistriesProvider::new);
-
-		pack.addProvider(UpgradeProvider::new);
 
 		pack.addProvider(PooSMPBlockLootTableProvider::new);
 		pack.addProvider(PooSMPRecipeProvider::new);
 		pack.addProvider(PooSMPModelProvider::new);
-		pack.addProvider(PooNoiseGenSettingsProvider::new);
 	}
 
 	@Override
@@ -49,5 +55,13 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 		});
 		registryBuilder.add(PooRegistries.Keys.SHOP_CATEGORY, ShopCategories::bootstrap);
 		registryBuilder.add(PooRegistries.Keys.MARRIAGE, PooSMPRegistriesProvider::marriageBootstrap);
+		registryBuilder.add(PooRegistries.Keys.UPGRADE, Upgrades::bootstrap);
+		registryBuilder.add(Registries.MATERIAL_RULE, PooSurfaceRules::bootstrap);
+		registryBuilder.add(Registries.CARVER, PooCarvers::bootstrap);
+		registryBuilder.add(Registries.DENSITY_FUNCTION, PooDensityFunctions::bootstrap);
+		registryBuilder.add(Registries.NOISE_SETTINGS, PooNoiseGenSettings::bootstrap);
+		registryBuilder.add(StrangeRegistryKeys.TRACKER_NEW, PooTrackers::bootstrap);
+		registryBuilder.add(Registries.VILLAGER_TRADE, PooTrades::bootstrap);
+		registryBuilder.add(Registries.TRADE_SET, PooTradeSets::bootstrap);
 	}
 }

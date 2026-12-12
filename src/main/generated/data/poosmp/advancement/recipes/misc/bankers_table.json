@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:bankers_table"
+        "recipes": "poosmp:bankers_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

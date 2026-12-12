@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:diamond_shard"
+        "recipes": "poosmp:diamond_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

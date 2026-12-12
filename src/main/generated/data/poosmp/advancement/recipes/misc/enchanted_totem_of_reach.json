@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:enchanted_totem_of_reach"
+        "recipes": "poosmp:enchanted_totem_of_reach"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

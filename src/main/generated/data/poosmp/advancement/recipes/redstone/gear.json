@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:gear"
+        "recipes": "poosmp:gear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

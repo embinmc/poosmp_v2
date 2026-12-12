@@ -9,6 +9,7 @@ import embinmc.mod.poosmp.item.component.ComponentApplicationRecipe;
 import embinmc.mod.poosmp.item.component.PooComponents;
 import embinmc.mod.poosmp.misc.*;
 import embinmc.mod.poosmp.networking.PooMessages;
+import embinmc.mod.poosmp.trading.PooSMPVillagers;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -51,8 +52,8 @@ public class PooSMPMod implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext, commandSelection) -> {
 			PooSMPCommands.register(dispatcher, commandBuildContext);
 		});
+		PooTriggers.init();
 		PooSMPVillagers.init();
-		TradeConstructors.register_villager_trades();
 	}
 
 	public static Identifier id(String path) {

@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "poosmp:music_disc/hurt_sm64_soundfont"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 5,
+    "id": "poosmp:hundred_dollar_bill"
+  },
+  "xp": 25
+}

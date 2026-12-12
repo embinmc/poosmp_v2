@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:red_poo_ingot_from_block"
+        "recipes": "poosmp:red_poo_ingot_from_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

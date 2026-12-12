@@ -10,20 +10,18 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryFixedCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.decoration.painting.PaintingVariant;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.EitherHolder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -89,12 +87,12 @@ public class PooUtil {
         return Component.literal("%,d".formatted(integer)).withStyle(formatting);
     }
 
-    public static <T> Codec<EitherHolder<T>> quickEitherHolderCodec(ResourceKey<Registry<T>> registry) {
-        return EitherHolder.codec(registry, RegistryFixedCodec.create(registry));
+    public static <T> Codec<Holder<T>> quickEitherHolderCodec(ResourceKey<Registry<T>> registry) {
+        return RegistryFixedCodec.create(registry);
     }
 
-    public static <T> StreamCodec<? super RegistryFriendlyByteBuf, EitherHolder<T>> quickEitherHolderStreamCodec(ResourceKey<Registry<T>> registry) {
-        return EitherHolder.streamCodec(registry, ByteBufCodecs.holderRegistry(registry));
+    public static <T> StreamCodec<? super RegistryFriendlyByteBuf, Holder<T>> quickEitherHolderStreamCodec(ResourceKey<Registry<T>> registry) {
+        return ByteBufCodecs.holderRegistry(registry);
     }
 
     public static <T> List<T> listFromEnumeration(final Iterator<T> enumeration) {

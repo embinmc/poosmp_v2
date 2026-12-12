@@ -12,13 +12,13 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 public class PooMessages {
     public static void register() {
         // server to client
-        PayloadTypeRegistry.playS2C().register(DataSyncPacket.TYPE, DataSyncPacket.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(DataSyncPacket.TYPE, DataSyncPacket.CODEC);
 
         // client to server
-        PayloadTypeRegistry.playC2S().register(BuyUpgradePacket.TYPE, BuyUpgradePacket.CODEC);
-        PayloadTypeRegistry.playC2S().register(SellUpgradePacket.TYPE, SellUpgradePacket.CODEC);
-        PayloadTypeRegistry.playC2S().register(PurchaseItemPacket.TYPE, PurchaseItemPacket.CODEC);
-        PayloadTypeRegistry.playC2S().register(ModifyBiomeStickPacket.TYPE, ModifyBiomeStickPacket.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(BuyUpgradePacket.TYPE, BuyUpgradePacket.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(SellUpgradePacket.TYPE, SellUpgradePacket.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(PurchaseItemPacket.TYPE, PurchaseItemPacket.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ModifyBiomeStickPacket.TYPE, ModifyBiomeStickPacket.CODEC);
     }
 
     public static void registerS2C() {

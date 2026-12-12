@@ -35,7 +35,7 @@ public class PooSavedData extends SavedData {
             PooUtil.uuidMapIdCodec(Codec.INT).fieldOf("purchased_upgrades").forGetter(z -> z.purchasedUpgrades),
             PooUtil.uuidMapCodec(Codec.STRING).fieldOf("player_names").forGetter(z -> z.playerNames)
     ).apply(u, PooSavedData::new));
-    public static final SavedDataType<PooSavedData> TYPE = new SavedDataType<>("poosmp", PooSavedData::new, CODEC, null);
+    public static final SavedDataType<PooSavedData> TYPE = new SavedDataType<>(PooSMPMod.id("money_and_upgrades"), PooSavedData::new, CODEC, null);
     public Map<UUID, Map<Identifier, Integer>> purchasedUpgrades;
     public Map<UUID, Double> balance;
     public Map<UUID, String> playerNames;
@@ -175,11 +175,11 @@ public class PooSavedData extends SavedData {
     }
 
     public static PooSavedData get(ServerPlayer serverPlayer) {
-        return serverPlayer.level().getServer().overworld().getDataStorage().computeIfAbsent(PooSavedData.TYPE);
+        return serverPlayer.level().getServer().getDataStorage().computeIfAbsent(PooSavedData.TYPE);
     }
 
     public static PooSavedData get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(PooSavedData.TYPE);
+        return server.getDataStorage().computeIfAbsent(PooSavedData.TYPE);
     }
 
     public static final class Client {

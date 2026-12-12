@@ -2,9 +2,7 @@ package embinmc.mod.poosmp.item.component;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import embinmc.mod.poosmp.misc.SimpleRecipeSerializer;
 import embinmc.mod.poosmp.misc.SimpleSmithingRecipe;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -14,7 +12,6 @@ import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.level.Level;
-import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 import java.util.Optional;
@@ -47,18 +44,18 @@ public class ComponentApplicationRecipe extends SimpleSmithingRecipe {
             o -> o.componentPatch,
             ComponentApplicationRecipe::new
     );
-    public static final RecipeSerializer<ComponentApplicationRecipe> SERIALIZER = new SimpleRecipeSerializer<>(CODEC, STREAM_CODEC);
+    public static final RecipeSerializer<ComponentApplicationRecipe> SERIALIZER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
 
     @Override
-    public @NonNull ItemStack assemble(SmithingRecipeInput input, HolderLookup.@NonNull Provider provider) {
+    public ItemStack assemble(SmithingRecipeInput input) {
         input.base().copy();
-        ItemStack itemStack = new ItemStack(input.base().getItemHolder(), input.base().getCount(), input.base().getComponentsPatch());
+        ItemStack itemStack = new ItemStack(input.base().typeHolder(), input.base().getCount(), input.base().getComponentsPatch());
         itemStack.applyComponents(this.componentPatch);
         return itemStack;
     }
 
     @Override
-    public @NonNull RecipeSerializer<? extends SimpleSmithingRecipe> getSerializer() {
+    public RecipeSerializer<? extends SimpleSmithingRecipe> getSerializer() {
         return SERIALIZER;
     }
 
@@ -72,22 +69,22 @@ public class ComponentApplicationRecipe extends SimpleSmithingRecipe {
     }
 
     @Override
-    public boolean matches(@NonNull SmithingRecipeInput input, @NonNull Level level) {
+    public boolean matches(SmithingRecipeInput input, Level level) {
         return super.matches(input, level) && !input.base().has(PooComponents.FORCE_ALLOW_IN_BACKPACK); // hardcode this idgaf
     }
 
     @Override
-    public @NonNull Optional<Ingredient> templateIngredient() {
+    public Optional<Ingredient> templateIngredient() {
         return Optional.of(this.transformer);
     }
 
     @Override
-    public @NonNull Ingredient baseIngredient() {
+    public Ingredient baseIngredient() {
         return this.target;
     }
 
     @Override
-    public @NonNull Optional<Ingredient> additionIngredient() {
+    public Optional<Ingredient> additionIngredient() {
         return this.ingredient;
     }
 }

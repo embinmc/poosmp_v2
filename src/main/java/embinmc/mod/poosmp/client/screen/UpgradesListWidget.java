@@ -8,7 +8,7 @@ import embinmc.mod.poosmp.upgrade.Upgrade;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.Tooltip;
@@ -46,7 +46,7 @@ public class UpgradesListWidget extends ContainerObjectSelectionList<UpgradesLis
         return 240;
     }
 
-    protected void renderDecorations(GuiGraphics context, int mouseX, int mouseY) {
+    protected void renderDecorations(GuiGraphicsExtractor context, int mouseX, int mouseY) {
         if (mouseY >= this.getY() && mouseY <= this.getBottom()) {
             UpgradeEntry entry = this.getHovered();
             if (entry != null) {
@@ -65,9 +65,9 @@ public class UpgradesListWidget extends ContainerObjectSelectionList<UpgradesLis
     }
 
     @Override
-    public void renderWidget(GuiGraphics guiGraphics, int i, int j, float f) {
-        super.renderWidget(guiGraphics, i, j, f);
-        this.renderDecorations(guiGraphics, i, j);
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
+        super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, a);
+        this.renderDecorations(guiGraphics, mouseX, mouseY);
     }
 
     public class UpgradeEntry extends Entry<UpgradeEntry> {
@@ -100,11 +100,11 @@ public class UpgradesListWidget extends ContainerObjectSelectionList<UpgradesLis
         }
 
         @Override
-        public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float f) {
+        public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float f) {
             final int x = this.getX();
             final int y = this.getY();
             guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, x + 1, y + 1, 18, 18);
-            guiGraphics.renderFakeItem(this.upgrade.properties().icon().value().getDefaultInstance(), x + 2, y + 2);
+            guiGraphics.fakeItem(this.upgrade.properties().icon().value().getDefaultInstance(), x + 2, y + 2);
             this.buyButton.setPosition(x + 205, y);
             this.sellButton.setPosition(x + 80, y);
             final int amountPurchased = PooSavedData.Client.INSTANCE.upgradePurchaseAmount(this.player, this.upgrade.getKey(UpgradesListWidget.this.upgradeRegistry));
@@ -130,11 +130,11 @@ public class UpgradesListWidget extends ContainerObjectSelectionList<UpgradesLis
             //this.text.setPosition(x + 100 - offset, y + 5);
             //this.text.render(context, mouseX, mouseY, tickDelta);
             boolean useOneLess = this.upgrade.properties().maxPurchases().orElse(Integer.MAX_VALUE) <= amountPurchased;
-            guiGraphics.drawString(UpgradesListWidget.this.minecraft.font, Component.literal(useOneLess ? upgradePriceMinusOne : upgradePrice), x + 152 - offset, y + 6, CommonColors.WHITE);
-            guiGraphics.drawCenteredString(UpgradesListWidget.this.minecraft.font, StatFormatter.DEFAULT.format(amountPurchased), x + 50, y + 6, CommonColors.WHITE);
-            this.buyButton.render(guiGraphics, mouseX, mouseY, f);
-            this.sellButton.render(guiGraphics, mouseX, mouseY, f);
-            guiGraphics.drawCenteredString(UpgradesListWidget.this.minecraft.font, "0", UpgradesListWidget.this.width / 2, 10, CommonColors.WHITE);
+            guiGraphics.text(UpgradesListWidget.this.minecraft.font, Component.literal(useOneLess ? upgradePriceMinusOne : upgradePrice), x + 152 - offset, y + 6, CommonColors.WHITE);
+            guiGraphics.centeredText(UpgradesListWidget.this.minecraft.font, StatFormatter.DEFAULT.format(amountPurchased), x + 50, y + 6, CommonColors.WHITE);
+            this.buyButton.extractRenderState(guiGraphics, mouseX, mouseY, f);
+            this.sellButton.extractRenderState(guiGraphics, mouseX, mouseY, f);
+            guiGraphics.centeredText(UpgradesListWidget.this.minecraft.font, "0", UpgradesListWidget.this.width / 2, 10, CommonColors.WHITE);
             this.update();
         }
 

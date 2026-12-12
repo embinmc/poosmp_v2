@@ -10,7 +10,7 @@ import embinmc.mod.poosmp.upgrade.Upgrade;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.item.v1.ComponentTooltipAppenderRegistry;
+import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -22,6 +22,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.cow.CowSoundVariants;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 import java.util.Objects;
@@ -30,14 +31,14 @@ public class PooSMPEvents {
     public static void register() {
         PooItemEvents.INVENTORY_TICK_PRE_ITEM.register(PooSMPMod.id("creative_snitch"),
             (itemStack, serverLevel, entity, slot) -> {
-                if (!itemStack.has(PooComponents.FROM_CREATIVE))
-                    return true;
-                if (itemStack.getOrDefault(PooComponents.FROM_CREATIVE, false)) {
-                    MinecraftServer server = serverLevel.getServer();
-                    Component playerName = entity.getName();
-                    Component text = Component.translatable("poosmp.creative_snitch", playerName, itemStack.getStyledHoverName());
-                    server.getPlayerList().broadcastSystemMessage(text, false);
-                    itemStack.set(PooComponents.FROM_CREATIVE, false);
+                if (itemStack.has(PooComponents.FROM_CREATIVE)) {
+                    if (itemStack.getOrDefault(PooComponents.FROM_CREATIVE, false)) {
+                        MinecraftServer server = serverLevel.getServer();
+                        Component playerName = entity.getName();
+                        Component text = Component.translatable("poosmp.creative_snitch", playerName, itemStack.getStyledHoverName());
+                        server.getPlayerList().broadcastSystemMessage(text, false);
+                    }
+                    itemStack.remove(PooComponents.FROM_CREATIVE);
                 }
                 return true;
             }
@@ -56,10 +57,11 @@ public class PooSMPEvents {
                 }
         );
 
-        ComponentTooltipAppenderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.DECODE_EXCEPTION);
-        ComponentTooltipAppenderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.REQUESTED_DISC);
-        ComponentTooltipAppenderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.BIOME_TRANSFORMER);
-        ComponentTooltipAppenderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.MOB_SUMMONER);
+
+        ItemComponentTooltipProviderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.DECODE_EXCEPTION);
+        ItemComponentTooltipProviderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.REQUESTED_DISC);
+        ItemComponentTooltipProviderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.BIOME_TRANSFORMER);
+        ItemComponentTooltipProviderRegistry.addAfter(DataComponents.JUKEBOX_PLAYABLE, PooComponents.MOB_SUMMONER);
         ItemUseComponents.register();
 
         /// [Upgrade#onRespawn(int, ServerPlayer)]
@@ -71,7 +73,7 @@ public class PooSMPEvents {
         });
 
         /// [Upgrade#onTick(int, ServerPlayer)]
-        embin.strangeitems.event.ServerPlayerEvents.ON_TICK.register(serverPlayer -> {
+        embinmc.mod.strangeitems.event.ServerPlayerEvents.ON_TICK.register(serverPlayer -> {
             if (serverPlayer.tickCount % 5 == 0)
                 PooSavedData.syncToClient(serverPlayer);
             Upgrade.withPurchasedUpgrades(serverPlayer, (upgradeHolder, bought) -> {
@@ -112,7 +114,7 @@ public class PooSMPEvents {
         });
 
         ServerTickEvents.START_SERVER_TICK.register(server -> {
-            if (server.getTickCount() % 8000 == 1000) {
+            if (server.getTickCount() % 12000 == 2000) {
                 MutableComponent[] pooTips = {
                     Component.literal("Use ").append(Component.literal("/sell").withStyle(ChatFormatting.ITALIC, ChatFormatting.YELLOW)).append(" to sell items!"), // intentionally doubled
                     Component.literal("Use ").append(Component.literal("/sell").withStyle(ChatFormatting.ITALIC, ChatFormatting.YELLOW)).append(" to sell items!"),
@@ -132,13 +134,16 @@ public class PooSMPEvents {
                     Component.literal("Cubey is a cheater"),
                     Component.literal("You have gout."),
                     Component.literal("JeremyGamer13 is evil."),
+                    Component.literal("PooSMP is %,d Minecraft updates behind!".formatted(server.overworld().getRandom().nextIntBetweenInclusive(200, 67000))),
+                    Component.literal("Cubey hates you"),
+                    Component.literal("The \"Book Master\" villager exists! The librarian is useless now. Get a new job, bitch."),
                 };
                 int tip = server.overworld().getRandom().nextIntBetweenInclusive(0, pooTips.length);
                 if (tip == pooTips.length) {
                     server.getPlayerList().broadcastSystemMessage(Component.literal("SUPER POOP EVENT: STARTING IN 67 YEARS!!!!!").withColor(0xFF0000), false);
                     server.getPlayerList().getPlayers().forEach(player -> {
                         player.giveExperiencePoints(4000);
-                        player.level().playSound(null, player.blockPosition(), SoundEvents.COW_DEATH, SoundSource.HOSTILE);
+                        player.level().playSound(null, player.blockPosition(), SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).deathSound().value(), SoundSource.HOSTILE);
                         player.level().playSound(null, player.blockPosition(), SoundEvents.HORSE_DEATH, SoundSource.HOSTILE);
                         player.level().playSound(null, player.blockPosition(), SoundEvents.SHEEP_DEATH, SoundSource.HOSTILE);
                         player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_DEATH, SoundSource.HOSTILE);

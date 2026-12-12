@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "poosmp:poop_star_boots_smithing"
+        "recipes": "poosmp:poop_star_boots_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

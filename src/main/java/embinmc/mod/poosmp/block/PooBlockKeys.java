@@ -27,6 +27,7 @@ public interface PooBlockKeys {
     ResourceKey<Block> DIM_MOSS_BLOCK =         create("dim_moss_block");
     ResourceKey<Block> DIM_MOSS_CARPET =        create("dim_moss_carpet");
     ResourceKey<Block> ANNOYANCE_DEHEED =       create("glue_factory");
+    ResourceKey<Block> BOOK_MASTERS_TABLE =     create("book_masters_table");
 
     private static ResourceKey<Block> create(String namespace, String id) {
         return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(namespace, id));

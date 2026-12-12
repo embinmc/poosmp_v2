@@ -67,6 +67,7 @@ public class PooItemGroups {
                     output.accept(PooItems.FAKE_DIRT);
                     output.accept(PooItems.FAKE_GRASS_BLOCK);
                     output.accept(PooItems.FAKE_STONE);
+                    output.accept(PooItems.BOOK_MASTERS_TABLE);
 
                     // foods
                     output.accept(PooItems.POOPLET);

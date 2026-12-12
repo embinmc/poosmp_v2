@@ -83,6 +83,7 @@ public interface PooBlocks {
             .sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.POPPED)
     );
     Block DEHEED_ANNOYANCE = registerAnnoyance(PooBlockKeys.ANNOYANCE_DEHEED, Annoyances.DEHEED, MapColor.TERRACOTTA_WHITE, Annoyances::onSoundDeheed);
+    Block BOOK_MASTERS_TABLE = register(PooBlockKeys.BOOK_MASTERS_TABLE, copy(Blocks.FLETCHING_TABLE).mapColor(DyeColor.BROWN));
 
     private static BlockBehaviour.Properties copy(Block block) {
         return BlockBehaviour.Properties.ofFullCopy(block);

@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.OminousBottleAmplifier;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.trading.TradeCost;
 import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.item.trading.VillagerTrades;
@@ -51,6 +52,31 @@ public interface PooTrades {
     ResourceKey<VillagerTrade> BANKER_4_MELEE_PROTECTION = create("banker/4/melee_protection");
     ResourceKey<VillagerTrade> BANKER_4_HEART_OF_THE_SEA = create("banker/4/heart_of_the_sea");
     ResourceKey<VillagerTrade> BANKER_4_NAUTILUS_SHELL = create("banker/4/nautilus_shell");
+    ResourceKey<VillagerTrade> BOOK_MASTER_PROTECTION = create("book_master/protection");
+    ResourceKey<VillagerTrade> BOOK_MASTER_FIRE_PROTECTION = create("book_master/fire_protection");
+    ResourceKey<VillagerTrade> BOOK_MASTER_BLAST_PROTECTION = create("book_master/blast_protection");
+    ResourceKey<VillagerTrade> BOOK_MASTER_PROJECTILE_PROTECTION = create("book_master/protection");
+    ResourceKey<VillagerTrade> BOOK_MASTER_EFFICIENCY = create("book_master/efficiency");
+    ResourceKey<VillagerTrade> BOOK_MASTER_EFFICIENCY_4 = create("book_master/efficiency_4");
+    ResourceKey<VillagerTrade> BOOK_MASTER_UNBREAKING = create("book_master/unbreaking");
+    ResourceKey<VillagerTrade> BOOK_MASTER_MENDING = create("book_master/unbreaking");
+    ResourceKey<VillagerTrade> BOOK_MASTER_SILK_TOUCH = create("book_master/silk_touch");
+    ResourceKey<VillagerTrade> BOOK_MASTER_FORTUNE = create("book_master/fortune");
+    ResourceKey<VillagerTrade> BOOK_MASTER_SHARPNESS = create("book_master/sharpness");
+    ResourceKey<VillagerTrade> BOOK_MASTER_SMITE = create("book_master/smite");
+    ResourceKey<VillagerTrade> BOOK_MASTER_LOOTING = create("book_master/looting");
+    ResourceKey<VillagerTrade> BOOK_MASTER_SWEEPING_EDGE = create("book_master/sweeping_edge");
+    ResourceKey<VillagerTrade> BOOK_MASTER_KNOCKBACK = create("book_master/knockback");
+    ResourceKey<VillagerTrade> BOOK_MASTER_FIRE_ASPECT = create("book_master/fire_aspect");
+    ResourceKey<VillagerTrade> BOOK_MASTER_WIND_BURST = create("book_master/wind_burst");
+    ResourceKey<VillagerTrade> BOOK_MASTER_RESPIRATION = create("book_master/respiration");
+    ResourceKey<VillagerTrade> BOOK_MASTER_AQUA_AFFINITY = create("book_master/aqua_affinity");
+    ResourceKey<VillagerTrade> BOOK_MASTER_THORNS = create("book_master/thorns");
+    ResourceKey<VillagerTrade> BOOK_MASTER_SWIFT_SNEAK = create("book_master/swift_sneak");
+    ResourceKey<VillagerTrade> BOOK_MASTER_FEATHER_FALLING = create("book_master/feather_falling");
+    ResourceKey<VillagerTrade> BOOK_MASTER_DEPTH_STRIDER = create("book_master/depth_strider");
+    ResourceKey<VillagerTrade> BOOK_MASTER_SOUL_SPEED = create("book_master/soul_speed");
+    ResourceKey<VillagerTrade> BOOK_MASTER_FROST_WALKER = create("book_master/frost_walker");
 
     private static ResourceKey<VillagerTrade> create(final String path) {
         return ResourceKey.create(Registries.VILLAGER_TRADE, PooSMPMod.id(path));
@@ -105,12 +131,7 @@ public interface PooTrades {
 
                 this.createBasicTrade(BANKER_4_EYE_ARMOR_TRIM, Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE, 1, PooItems.HUNDRED_DOLLAR_BILL, 2);
                 this.createBasicTrade(BANKER_4_HURT_DISC, PooItems.DISC_HURT_SM64_SOUNDFONT, 1, PooItems.HUNDRED_DOLLAR_BILL, 5);
-                this.createBasicTrade(
-                    BANKER_4_MELEE_PROTECTION,
-                    Items.ENCHANTED_BOOK, 1,
-                    PooItems.HUNDRED_DOLLAR_BILL, 2,
-                    this.enchantedBookModifier(PooEnchantments.MELEE_PROTECTION, 4)
-                );
+                this.quickEnchantedBook(BANKER_4_MELEE_PROTECTION, PooEnchantments.MELEE_PROTECTION, 4, PooItems.HUNDRED_DOLLAR_BILL, 3);
                 this.createBasicTrade(BANKER_4_HEART_OF_THE_SEA, Items.HEART_OF_THE_SEA, 1, PooItems.HUNDRED_DOLLAR_BILL, 2);
                 this.createBasicTrade(BANKER_4_NAUTILUS_SHELL, Items.NAUTILUS_SHELL, 2, PooItems.FIFTY_DOLLAR_BILL, 1);
 
@@ -119,6 +140,36 @@ public interface PooTrades {
                 this.createBasicTrade(BANKER_5_RED_POO_UPGRADE_TEMPLATE, PooItems.RED_POO_UPGRADE_TEMPLATE, 1, PooItems.HUNDRED_DOLLAR_BILL, 12);
                 this.createBasicTrade(BANKER_5_POOP_STAR_UPGRADE_TEMPLATE, PooItems.POOP_STAR_UPGRADE_TEMPLATE, 1, PooItems.HUNDRED_DOLLAR_BILL, 18);
                 this.createBasicTrade(BANKER_5_SILENCE_ARMOR_TRIM, Items.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE, 1, PooItems.HUNDRED_DOLLAR_BILL, 3);
+
+                this.quickEnchantedBook(BOOK_MASTER_PROTECTION, Enchantments.PROTECTION, 4, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_FIRE_PROTECTION, Enchantments.FIRE_PROTECTION, 4, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_BLAST_PROTECTION, Enchantments.BLAST_PROTECTION, 4, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_PROJECTILE_PROTECTION, Enchantments.PROJECTILE_PROTECTION, 4, PooItems.HUNDRED_DOLLAR_BILL, 1);
+                this.quickEnchantedBook(BOOK_MASTER_EFFICIENCY, Enchantments.EFFICIENCY, 5, PooItems.HUNDRED_DOLLAR_BILL, 2);
+
+                this.quickEnchantedBook(BOOK_MASTER_EFFICIENCY_4, Enchantments.EFFICIENCY, 4, PooItems.HUNDRED_DOLLAR_BILL, 1);
+                this.quickEnchantedBook(BOOK_MASTER_UNBREAKING, Enchantments.UNBREAKING, 3, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_MENDING, Enchantments.MENDING, 1, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_SILK_TOUCH, Enchantments.SILK_TOUCH, 1, PooItems.HUNDRED_DOLLAR_BILL, 1);
+                this.quickEnchantedBook(BOOK_MASTER_FORTUNE, Enchantments.FORTUNE, 3, PooItems.HUNDRED_DOLLAR_BILL, 1);
+
+                this.quickEnchantedBook(BOOK_MASTER_SHARPNESS, Enchantments.SHARPNESS, 5, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_SMITE, Enchantments.SMITE, 5, PooItems.HUNDRED_DOLLAR_BILL, 1);
+                this.quickEnchantedBook(BOOK_MASTER_LOOTING, Enchantments.LOOTING, 3, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_SWEEPING_EDGE, Enchantments.SWEEPING_EDGE, 3, PooItems.HUNDRED_DOLLAR_BILL, 1);
+                this.quickEnchantedBook(BOOK_MASTER_KNOCKBACK, Enchantments.KNOCKBACK, 2, PooItems.HUNDRED_DOLLAR_BILL, 1);
+
+                this.quickEnchantedBook(BOOK_MASTER_FIRE_ASPECT, Enchantments.FIRE_ASPECT, 2, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_WIND_BURST, Enchantments.WIND_BURST, 3, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_RESPIRATION, Enchantments.RESPIRATION, 3, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_AQUA_AFFINITY, Enchantments.AQUA_AFFINITY, 1, PooItems.HUNDRED_DOLLAR_BILL, 1);
+                this.quickEnchantedBook(BOOK_MASTER_THORNS, Enchantments.THORNS, 3, PooItems.HUNDRED_DOLLAR_BILL, 2);
+
+                this.quickEnchantedBook(BOOK_MASTER_SWIFT_SNEAK, Enchantments.SWIFT_SNEAK, 3, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_FEATHER_FALLING, Enchantments.FEATHER_FALLING, 4, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_DEPTH_STRIDER, Enchantments.DEPTH_STRIDER, 3, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_SOUL_SPEED, Enchantments.SOUL_SPEED, 3, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.quickEnchantedBook(BOOK_MASTER_FROST_WALKER, Enchantments.FROST_WALKER, 2, PooItems.HUNDRED_DOLLAR_BILL, 2);
             }
 
             void createBasicTrade(ResourceKey<VillagerTrade> key, ItemStackTemplate gives, Item wants, int wantsAmount, List<Holder<LootItemFunction>> modifiers) {
@@ -147,6 +198,14 @@ public interface PooTrades {
 
             List<Holder<LootItemFunction>> enchantedBookModifier(ResourceKey<Enchantment> enchantment, int level) {
                 return VillagerTrades.enchantedBook(this.items, this.enchantments.getOrThrow(enchantment), level);
+            }
+
+            void quickEnchantedBook(ResourceKey<VillagerTrade> key, ResourceKey<Enchantment> enchantment, int level, Item cost, int costAmount) {
+                this.createBasicTrade(
+                    key, Items.ENCHANTED_BOOK, 1,
+                    cost, costAmount,
+                    this.enchantedBookModifier(enchantment, level)
+                );
             }
         }.bootstrap();
     }

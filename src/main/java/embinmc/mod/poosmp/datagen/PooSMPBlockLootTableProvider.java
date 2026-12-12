@@ -42,6 +42,7 @@ public class PooSMPBlockLootTableProvider extends FabricBlockLootSubProvider {
         this.dropSelf(PooBlocks.DEHEED_ANNOYANCE);
         this.add(Blocks.GLASS, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, this.uniform(this.constant(5), this.constant(9))));
         this.add(Blocks.GLASS_PANE, glass -> this.createSingleItemTableWithSilkTouch(glass, PooItems.GLASS_SHARD, this.uniform(this.constant(1), this.constant(3))));
+        this.dropSelf(PooBlocks.BOOK_MASTERS_TABLE);
     }
 
     public Holder<ContextIntProvider> constant(int value) {

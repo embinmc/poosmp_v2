@@ -352,6 +352,14 @@ public class PooSMPRecipeProvider extends FabricRecipeProvider {
                     .define('2', Items.ENDER_EYE)
                     .unlockedBy(getHasName(PooItems.POOP_STAR_CORE), this.has(PooItems.POOP_STAR_CORE))
                     .save(this.output);
+                this.shapedSpecial(RecipeCategory.MISC, PooItems.BOOK_MASTERS_TABLE)
+                    .pattern("##")
+                    .pattern("33")
+                    .pattern("33")
+                    .define('#', Items.BOOK)
+                    .define('3', ItemTags.PLANKS)
+                    .unlockedBy(getHasName(Items.BOOK), this.has(Items.BOOK))
+                    .save(this.output);
             }
 
             // hardcoded, don't care

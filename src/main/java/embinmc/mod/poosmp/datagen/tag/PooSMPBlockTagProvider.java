@@ -37,6 +37,7 @@ public class PooSMPBlockTagProvider extends FabricTagsProvider.BlockTagsProvider
             .add(PooBlockKeys.DIM_MOSS_BLOCK)
             .add(PooBlockKeys.POOP_BLOCK)
             .add(PooBlockKeys.BANKERS_TABLE)
+            .add(PooBlockKeys.BOOK_MASTERS_TABLE)
         ;
         this.builder(BlockTags.MINEABLE_WITH_PICKAXE).setReplace(false)
             .add(PooBlockKeys.MISSINGNO_BLOCK)
@@ -76,6 +77,7 @@ public class PooSMPBlockTagProvider extends FabricTagsProvider.BlockTagsProvider
         ;
         this.builder(BlockTags.MINEABLE_WITH_AXE).setReplace(false)
             .add(PooBlockKeys.BANKERS_TABLE)
+            .add(PooBlockKeys.BOOK_MASTERS_TABLE)
         ;
         this.builder(BlockTags.MINEABLE_WITH_SHOVEL).setReplace(false)
             .add(PooBlockKeys.POOP_BLOCK)

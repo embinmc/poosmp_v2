@@ -49,5 +49,40 @@ public class PooSMPTradeTagProvider extends FabricTagsProvider<VillagerTrade> {
             .add(PooTrades.BANKER_5_POOP_STAR_UPGRADE_TEMPLATE)
             .add(PooTrades.BANKER_5_SILENCE_ARMOR_TRIM)
         ;
+        this.builder(PooTradeTags.BOOK_MASTER_LEVEL_1)
+            .add(PooTrades.BOOK_MASTER_KNOCKBACK)
+            .add(PooTrades.BOOK_MASTER_DEPTH_STRIDER)
+            .add(PooTrades.BOOK_MASTER_PROTECTION)
+            .add(PooTrades.BOOK_MASTER_PROJECTILE_PROTECTION)
+            .add(PooTrades.BOOK_MASTER_AQUA_AFFINITY)
+        ;
+        this.builder(PooTradeTags.BOOK_MASTER_LEVEL_2)
+            .add(PooTrades.BOOK_MASTER_FIRE_PROTECTION)
+            .add(PooTrades.BOOK_MASTER_FIRE_ASPECT)
+            .add(PooTrades.BOOK_MASTER_SMITE)
+            .add(PooTrades.BOOK_MASTER_THORNS)
+            .add(PooTrades.BOOK_MASTER_FROST_WALKER)
+        ;
+        this.builder(PooTradeTags.BOOK_MASTER_LEVEL_3)
+            .add(PooTrades.BOOK_MASTER_BLAST_PROTECTION)
+            .add(PooTrades.BOOK_MASTER_SHARPNESS)
+            .add(PooTrades.BOOK_MASTER_WIND_BURST)
+            .add(PooTrades.BOOK_MASTER_FEATHER_FALLING)
+            .add(PooTrades.BOOK_MASTER_RESPIRATION)
+        ;
+        this.builder(PooTradeTags.BOOK_MASTER_LEVEL_4)
+            .add(PooTrades.BOOK_MASTER_FORTUNE)
+            .add(PooTrades.BOOK_MASTER_SILK_TOUCH)
+            .add(PooTrades.BOOK_MASTER_SWEEPING_EDGE)
+            .add(PooTrades.BOOK_MASTER_LOOTING)
+            .add(PooTrades.BOOK_MASTER_EFFICIENCY_4)
+        ;
+        this.builder(PooTradeTags.BOOK_MASTER_LEVEL_5)
+            .add(PooTrades.BOOK_MASTER_UNBREAKING)
+            .add(PooTrades.BOOK_MASTER_MENDING)
+            .add(PooTrades.BOOK_MASTER_EFFICIENCY)
+            .add(PooTrades.BOOK_MASTER_SOUL_SPEED)
+            .add(PooTrades.BOOK_MASTER_SWIFT_SNEAK)
+        ;
     }
 }

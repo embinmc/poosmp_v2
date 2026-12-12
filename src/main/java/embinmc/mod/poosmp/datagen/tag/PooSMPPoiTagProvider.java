@@ -20,6 +20,7 @@ public class PooSMPPoiTagProvider extends FabricTagsProvider<PoiType> {
     protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
         this.builder(PoiTypeTags.ACQUIRABLE_JOB_SITE)
             .add(PooSMPPoi.BANKER_KEY)
+            .add(PooSMPPoi.BOOK_MASTER_KEY)
         ;
     }
 }

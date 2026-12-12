@@ -123,4 +123,5 @@ public interface PooItemKeys {
     ResourceKey<Item> POOP_STAR =                    create("poop_star");
     ResourceKey<Item> POOP_STAR_CORE =               create("poop_star_core");
     ResourceKey<Item> POOP_STAR_UPGRADE_TEMPLATE =   create("poop_star_upgrade_smithing_template");
+    ResourceKey<Item> BOOK_MASTERS_TABLE =           create(PooBlockKeys.BOOK_MASTERS_TABLE);
 }

@@ -13,7 +13,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class PooSMPPoi {
     public static final ResourceKey<PoiType> BANKER_KEY = poi_key("banker");
+    public static final ResourceKey<PoiType> BOOK_MASTER_KEY = poi_key("book_master");
     public static final PoiType BANKER = register(BANKER_KEY, PooBlocks.BANKERS_TABLE);
+    public static final PoiType BOOK_MASTER = register(BOOK_MASTER_KEY, PooBlocks.BOOK_MASTERS_TABLE);
 
 
     private static ResourceKey<PoiType> poi_key(String name) {

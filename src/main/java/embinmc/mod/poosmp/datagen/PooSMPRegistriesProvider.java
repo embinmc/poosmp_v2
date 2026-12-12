@@ -51,6 +51,8 @@ public class PooSMPRegistriesProvider extends FabricDynamicRegistryProvider {
         entries.addAll(registries.lookupOrThrow(Registries.NOISE_SETTINGS));
         entries.addAll(registries.lookupOrThrow(Registries.BIOME));
         entries.addAll(registries.lookupOrThrow(StrangeRegistryKeys.TRACKER_NEW));
+        entries.addAll(registries.lookupOrThrow(Registries.VILLAGER_TRADE));
+        entries.addAll(registries.lookupOrThrow(Registries.TRADE_SET));
     }
 
     public static void enchantmentBootstrap(BootstrapContext<Enchantment> context) {

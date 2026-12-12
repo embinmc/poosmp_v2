@@ -9,6 +9,7 @@ import embinmc.mod.poosmp.item.component.ComponentApplicationRecipe;
 import embinmc.mod.poosmp.item.component.PooComponents;
 import embinmc.mod.poosmp.misc.*;
 import embinmc.mod.poosmp.networking.PooMessages;
+import embinmc.mod.poosmp.trading.PooSMPVillagers;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -19,7 +20,6 @@ import net.minecraft.resources.Identifier;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.dimension.LevelStem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -53,8 +53,7 @@ public class PooSMPMod implements ModInitializer {
 			PooSMPCommands.register(dispatcher, commandBuildContext);
 		});
 		PooTriggers.init();
-		//PooSMPVillagers.init();
-		//TradeConstructors.register_villager_trades();
+		PooSMPVillagers.init();
 	}
 
 	public static Identifier id(String path) {

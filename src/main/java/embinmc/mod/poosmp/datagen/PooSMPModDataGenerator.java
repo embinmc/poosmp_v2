@@ -11,6 +11,8 @@ import embinmc.mod.poosmp.misc.PooBiomes;
 import embinmc.mod.poosmp.misc.PooPaintings;
 import embinmc.mod.poosmp.misc.PooRegistries;
 import embinmc.mod.poosmp.misc.PooTrackers;
+import embinmc.mod.poosmp.trading.PooTradeSets;
+import embinmc.mod.poosmp.trading.PooTrades;
 import embinmc.mod.poosmp.upgrade.Upgrades;
 import embinmc.mod.strangeitems.StrangeRegistryKeys;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -33,6 +35,7 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(PooSMPPaintingTagProvider::new);
 		pack.addProvider(PooSMPPoiTagProvider::new);
 		pack.addProvider(PooSMPBiomeTagProvider::new);
+		pack.addProvider(PooSMPTradeTagProvider::new);
 
 		pack.addProvider(PooSMPRegistriesProvider::new);
 
@@ -58,5 +61,7 @@ public class PooSMPModDataGenerator implements DataGeneratorEntrypoint {
 		registryBuilder.add(Registries.DENSITY_FUNCTION, PooDensityFunctions::bootstrap);
 		registryBuilder.add(Registries.NOISE_SETTINGS, PooNoiseGenSettings::bootstrap);
 		registryBuilder.add(StrangeRegistryKeys.TRACKER_NEW, PooTrackers::bootstrap);
+		registryBuilder.add(Registries.VILLAGER_TRADE, PooTrades::bootstrap);
+		registryBuilder.add(Registries.TRADE_SET, PooTradeSets::bootstrap);
 	}
 }

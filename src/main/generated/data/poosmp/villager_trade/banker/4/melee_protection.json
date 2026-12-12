@@ -3,7 +3,7 @@
     {
       "type": "minecraft:set_enchantments",
       "enchantments": {
-        "minecraft:efficiency": 4
+        "poosmp:melee_protection": 4
       }
     },
     {

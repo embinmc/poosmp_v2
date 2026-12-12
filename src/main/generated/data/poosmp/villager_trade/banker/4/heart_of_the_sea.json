@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "minecraft:heart_of_the_sea"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 2,
+    "id": "poosmp:hundred_dollar_bill"
+  },
+  "xp": 25
+}

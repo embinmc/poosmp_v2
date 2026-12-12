@@ -10,7 +10,6 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -18,7 +17,6 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.OminousBottleAmplifier;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.trading.TradeCost;
 import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.item.trading.VillagerTrades;
@@ -50,7 +48,9 @@ public interface PooTrades {
     ResourceKey<VillagerTrade> BANKER_5_RAW_RED_POO = create("banker/5/raw_red_poo");
     ResourceKey<VillagerTrade> BANKER_5_RED_POO_UPGRADE_TEMPLATE = create("banker/5/red_poo_upgrade_template");
     ResourceKey<VillagerTrade> BANKER_5_POOP_STAR_UPGRADE_TEMPLATE = create("banker/5/poop_star_upgrade_template");
-    ResourceKey<VillagerTrade> BANKER_4_EFFICIENCY_4 = create("banker/4/effeciency_4");
+    ResourceKey<VillagerTrade> BANKER_4_MELEE_PROTECTION = create("banker/4/melee_protection");
+    ResourceKey<VillagerTrade> BANKER_4_HEART_OF_THE_SEA = create("banker/4/heart_of_the_sea");
+    ResourceKey<VillagerTrade> BANKER_4_NAUTILUS_SHELL = create("banker/4/nautilus_shell");
 
     private static ResourceKey<VillagerTrade> create(final String path) {
         return ResourceKey.create(Registries.VILLAGER_TRADE, PooSMPMod.id(path));
@@ -106,11 +106,13 @@ public interface PooTrades {
                 this.createBasicTrade(BANKER_4_EYE_ARMOR_TRIM, Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE, 1, PooItems.HUNDRED_DOLLAR_BILL, 2);
                 this.createBasicTrade(BANKER_4_HURT_DISC, PooItems.DISC_HURT_SM64_SOUNDFONT, 1, PooItems.HUNDRED_DOLLAR_BILL, 5);
                 this.createBasicTrade(
-                    BANKER_4_EFFICIENCY_4,
+                    BANKER_4_MELEE_PROTECTION,
                     Items.ENCHANTED_BOOK, 1,
                     PooItems.HUNDRED_DOLLAR_BILL, 2,
-                    this.enchantedBookModifier(Enchantments.EFFICIENCY, 4)
+                    this.enchantedBookModifier(PooEnchantments.MELEE_PROTECTION, 4)
                 );
+                this.createBasicTrade(BANKER_4_HEART_OF_THE_SEA, Items.HEART_OF_THE_SEA, 1, PooItems.HUNDRED_DOLLAR_BILL, 2);
+                this.createBasicTrade(BANKER_4_NAUTILUS_SHELL, Items.NAUTILUS_SHELL, 2, PooItems.FIFTY_DOLLAR_BILL, 1);
 
                 this.createBasicTrade(BANKER_5_ELYTRA, Items.ELYTRA, 1, PooItems.HUNDRED_DOLLAR_BILL, 48);
                 this.createBasicTrade(BANKER_5_RAW_RED_POO, PooItems.RAW_RED_POO, 1, PooItems.HUNDRED_DOLLAR_BILL, 40);

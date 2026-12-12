@@ -10,6 +10,7 @@
   "death.attack.poosmp.suicide": "%s killed themselves #LMAO",
   "death.attack.poosmp.suicide.player": "%s killed themselves and forever changed the trajectory of %s's life",
   "trim_pattern.poosmp.fill": "Fill Armor Trim",
+  "entity.poosmp.villager.banker": "Banker",
   "item.poosmp.poop_stick": "Poop Stick!",
   "item.poosmp.server_says_what_stick": "Server Says What?",
   "item.poosmp.biome_stick": "Biome Stick",

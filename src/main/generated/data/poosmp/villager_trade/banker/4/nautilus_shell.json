@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "count": 2,
+    "id": "minecraft:nautilus_shell"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "poosmp:fifty_dollar_bill"
+  },
+  "xp": 25
+}

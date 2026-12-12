@@ -137,6 +137,12 @@ public interface ShopCategories {
                     .setVal(Items.WHEAT, 0.06)
                     .setVal(Items.OBSIDIAN, 1)
                     .setVal(Items.TUFF, RARE_STONE)
+                    .setVal(ItemTags.SAPLINGS, 0.02)
+                    .setVal(Items.PUMPKIN, 0.2)
+                    .setVal(Items.POTATO, 0.06)
+                    .setVal(Items.CARROT, 0.06)
+                    .setVal(Items.CACTUS, 0.06)
+                    .setVal(ItemTags.LEAVES, 0.04)
                     .build();
                 this.category(MISC, "Misc.", Items.TRIAL_KEY)
                     .setVal(PooItems.ANNOYANCE_SUS, 0.5)

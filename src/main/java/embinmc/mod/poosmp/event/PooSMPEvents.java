@@ -114,7 +114,7 @@ public class PooSMPEvents {
         });
 
         ServerTickEvents.START_SERVER_TICK.register(server -> {
-            if (server.getTickCount() % 8000 == 1000) {
+            if (server.getTickCount() % 12000 == 2000) {
                 MutableComponent[] pooTips = {
                     Component.literal("Use ").append(Component.literal("/sell").withStyle(ChatFormatting.ITALIC, ChatFormatting.YELLOW)).append(" to sell items!"), // intentionally doubled
                     Component.literal("Use ").append(Component.literal("/sell").withStyle(ChatFormatting.ITALIC, ChatFormatting.YELLOW)).append(" to sell items!"),
@@ -134,6 +134,9 @@ public class PooSMPEvents {
                     Component.literal("Cubey is a cheater"),
                     Component.literal("You have gout."),
                     Component.literal("JeremyGamer13 is evil."),
+                    Component.literal("PooSMP is %,d Minecraft updates behind!".formatted(server.overworld().getRandom().nextIntBetweenInclusive(200, 67000))),
+                    Component.literal("Cubey hates you"),
+                    Component.literal("The \"Book Master\" villager exists! The librarian is useless now. Get a new job, bitch."),
                 };
                 int tip = server.overworld().getRandom().nextIntBetweenInclusive(0, pooTips.length);
                 if (tip == pooTips.length) {

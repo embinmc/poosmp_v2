@@ -55,11 +55,11 @@ public interface PooTrades {
     ResourceKey<VillagerTrade> BOOK_MASTER_PROTECTION = create("book_master/protection");
     ResourceKey<VillagerTrade> BOOK_MASTER_FIRE_PROTECTION = create("book_master/fire_protection");
     ResourceKey<VillagerTrade> BOOK_MASTER_BLAST_PROTECTION = create("book_master/blast_protection");
-    ResourceKey<VillagerTrade> BOOK_MASTER_PROJECTILE_PROTECTION = create("book_master/protection");
+    ResourceKey<VillagerTrade> BOOK_MASTER_PROJECTILE_PROTECTION = create("book_master/projectile_protection");
     ResourceKey<VillagerTrade> BOOK_MASTER_EFFICIENCY = create("book_master/efficiency");
     ResourceKey<VillagerTrade> BOOK_MASTER_EFFICIENCY_4 = create("book_master/efficiency_4");
     ResourceKey<VillagerTrade> BOOK_MASTER_UNBREAKING = create("book_master/unbreaking");
-    ResourceKey<VillagerTrade> BOOK_MASTER_MENDING = create("book_master/unbreaking");
+    ResourceKey<VillagerTrade> BOOK_MASTER_MENDING = create("book_master/mending");
     ResourceKey<VillagerTrade> BOOK_MASTER_SILK_TOUCH = create("book_master/silk_touch");
     ResourceKey<VillagerTrade> BOOK_MASTER_FORTUNE = create("book_master/fortune");
     ResourceKey<VillagerTrade> BOOK_MASTER_SHARPNESS = create("book_master/sharpness");

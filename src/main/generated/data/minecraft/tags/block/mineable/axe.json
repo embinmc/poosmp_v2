@@ -1,5 +1,6 @@
 {
   "values": [
-    "poosmp:bankers_table"
+    "poosmp:bankers_table",
+    "poosmp:book_masters_table"
   ]
 }

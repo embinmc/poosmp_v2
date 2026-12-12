@@ -1,5 +1,6 @@
 {
   "values": [
-    "poosmp:banker"
+    "poosmp:banker",
+    "poosmp:book_master"
   ]
 }

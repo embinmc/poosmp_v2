@@ -10,6 +10,7 @@
     "poosmp:glue_factory",
     "poosmp:dim_moss_block",
     "poosmp:poop_block",
-    "poosmp:bankers_table"
+    "poosmp:bankers_table",
+    "poosmp:book_masters_table"
   ]
 }

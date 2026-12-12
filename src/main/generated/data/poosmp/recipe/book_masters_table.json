@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "minecraft:book",
+    "3": "#minecraft:planks"
+  },
+  "pattern": [
+    "##",
+    "33",
+    "33"
+  ],
+  "result": {
+    "components": {
+      "poosmp:from_creative": false
+    },
+    "id": "poosmp:book_masters_table"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "minecraft:flow_armor_trim_smithing_template"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 6,
+    "id": "poosmp:ten_dollar_bill"
+  },
+  "xp": 25
+}

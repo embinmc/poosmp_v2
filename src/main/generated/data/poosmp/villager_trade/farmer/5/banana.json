@@ -1,0 +1,13 @@
+{
+  "gives": {
+    "count": 4,
+    "id": "poosmp:banana"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 2,
+    "id": "minecraft:emerald"
+  },
+  "xp": 25
+}

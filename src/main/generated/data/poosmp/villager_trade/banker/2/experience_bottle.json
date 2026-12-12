@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "minecraft:experience_bottle"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 3,
+    "id": "poosmp:one_dollar_bill"
+  },
+  "xp": 25
+}

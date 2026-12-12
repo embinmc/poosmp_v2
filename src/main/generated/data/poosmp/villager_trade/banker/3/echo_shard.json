@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "minecraft:echo_shard"
+  },
+  "max_uses": 999999,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 50,
+    "id": "poosmp:one_dollar_bill"
+  },
+  "xp": 25
+}

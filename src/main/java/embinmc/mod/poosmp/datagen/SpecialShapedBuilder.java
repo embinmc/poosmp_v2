@@ -43,7 +43,7 @@ public class SpecialShapedBuilder implements RecipeBuilder {
         this.result = new ItemStackTemplate(
             result.item(), result.count(),
             DataComponentPatch.builder()
-                .set(PooComponents.FROM_CREATIVE, false)
+                .remove(PooComponents.FROM_CREATIVE)
                 .build()
         );
     }

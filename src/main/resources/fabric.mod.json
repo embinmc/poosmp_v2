@@ -34,9 +34,9 @@
 		"minecraft": ">=26.3-rc.1",
 		"java": ">=25",
 		"fabric-api": "*",
-		"strangeitems": ">=2.1.0"
+		"strangeitems": ">=2.1.0",
+		"travelersbackpack": "*"
 	},
 	"suggests": {
-		"travelersbackpack": "*"
 	}
 }

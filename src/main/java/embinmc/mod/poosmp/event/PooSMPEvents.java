@@ -31,14 +31,14 @@ public class PooSMPEvents {
     public static void register() {
         PooItemEvents.INVENTORY_TICK_PRE_ITEM.register(PooSMPMod.id("creative_snitch"),
             (itemStack, serverLevel, entity, slot) -> {
-                if (!itemStack.has(PooComponents.FROM_CREATIVE))
-                    return true;
-                if (itemStack.getOrDefault(PooComponents.FROM_CREATIVE, false)) {
-                    MinecraftServer server = serverLevel.getServer();
-                    Component playerName = entity.getName();
-                    Component text = Component.translatable("poosmp.creative_snitch", playerName, itemStack.getStyledHoverName());
-                    server.getPlayerList().broadcastSystemMessage(text, false);
-                    itemStack.set(PooComponents.FROM_CREATIVE, false);
+                if (itemStack.has(PooComponents.FROM_CREATIVE)) {
+                    if (itemStack.getOrDefault(PooComponents.FROM_CREATIVE, false)) {
+                        MinecraftServer server = serverLevel.getServer();
+                        Component playerName = entity.getName();
+                        Component text = Component.translatable("poosmp.creative_snitch", playerName, itemStack.getStyledHoverName());
+                        server.getPlayerList().broadcastSystemMessage(text, false);
+                    }
+                    itemStack.remove(PooComponents.FROM_CREATIVE);
                 }
                 return true;
             }

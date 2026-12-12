@@ -12,7 +12,7 @@
   ],
   "result": {
     "components": {
-      "poosmp:from_creative": false
+      "!poosmp:from_creative": {}
     },
     "id": "minecraft:enchanted_golden_apple"
   }

@@ -19,7 +19,7 @@
       "can_set_spawn": "always",
       "can_sleep": "never",
       "error_message": {
-        "text": "You may not sleep in this dimension (BLAME MOJANG)",
+        "text": "You may not sleep in this dimension",
         "color": "red"
       }
     },

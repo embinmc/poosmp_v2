@@ -187,7 +187,7 @@ public class UpgradeProvider extends QuickBootstrapLoader<Upgrade> {
         protected Upgrade buildUpgrade() {
             ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
             for (Attrib attrib : this.attribs) {
-                Identifier modId = this.key.identifier().withPrefix("upgrade/");
+                Identifier modId = this.key.identifier().withPrefix("upgrade/").withSuffix("/" + attrib.attribute().unwrapKey().orElseThrow().identifier().getPath());
                 AttributeModifier modifier = new AttributeModifier(modId, attrib.val(), attrib.op());
                 builder.add(attrib.attribute(), modifier, EquipmentSlotGroup.ANY);
             }

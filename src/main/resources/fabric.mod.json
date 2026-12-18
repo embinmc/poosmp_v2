@@ -15,6 +15,7 @@
 	},
 	"icon": "assets/poosmp/icon.png",
 	"environment": "*",
+	"accessWidener": "poosmp.accesswidener",
 	"entrypoints": {
 		"main": [
 			"embinmc.mod.poosmp.PooSMPMod"
